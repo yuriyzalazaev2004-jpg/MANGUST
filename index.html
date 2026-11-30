@@ -73,39 +73,26 @@
 }
 </style>
 <style id="team-profile-style">
-#team .team-profile{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:32px;max-width:820px;margin:0 auto;padding:24px;border:1px solid rgba(183,138,69,.28);border-radius:20px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.06);}
-#team .team-portrait{width:100%;aspect-ratio:3/4;height:auto;position:relative;overflow:hidden;border-radius:14px;}
-#team .team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
-#team .team-details{min-width:0;text-align:left;}
+#team .team-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;gap:16px;width:100%;max-width:820px;min-width:0;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:#b78a45 transparent;padding:4px 0 16px;box-sizing:border-box;}
+#team .team-track .team-profile{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;align-content:start;gap:32px;width:100%;min-width:0;max-width:none;margin:0;padding:24px;box-sizing:border-box;border:1px solid rgba(183,138,69,.28);border-radius:20px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.06);scroll-snap-align:start;}
+#team .team-track .team-portrait{display:block;width:240px;max-width:100%;height:auto;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:14px;margin:0;align-self:start;}
+#team .team-track .team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+#team .team-details{display:grid;grid-template-rows:auto auto auto auto;align-content:start;align-items:start;min-width:0;text-align:left;overflow-wrap:break-word;}
 #team .team-details h3{font-family:var(--font-heading);font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 0 10px;color:var(--text);}
-#team .team-roles{font-size:15px;font-weight:700;color:#a47731;line-height:1.5;margin:0 0 18px;}
-#team .team-event{font-size:16px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 10px;}
-#team .team-bio{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
-@media(max-width:600px){#team .team-profile{grid-template-columns:1fr;gap:20px;padding:18px;max-width:400px;}#team .team-portrait{max-width:240px;margin:0 auto;}#team .team-details{text-align:center;}#team .team-roles{font-size:13px;}#team .team-bio{font-size:14px;}}
-
-#team .team-track{display:flex;align-items:stretch;gap:16px;max-width:820px;min-width:0;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:#b78a45 transparent;padding:4px 0 16px;box-sizing:border-box;}
-#team .team-track .team-profile{flex:0 0 100%;width:100%;min-width:0;max-width:none;margin:0;box-sizing:border-box;scroll-snap-align:start;}
+#team .team-details .team-roles{font-size:15px;font-weight:700;color:#a47731;line-height:1.5;margin:0 0 18px;}
+#team .team-details .team-event{font-size:16px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 10px;}
+#team .team-details .team-bio{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
 #team .team-controls{display:flex;justify-content:flex-end;gap:10px;max-width:820px;margin:0 auto 12px;}
 #team .team-controls button{width:44px;height:44px;border:1px solid rgba(183,138,69,.55);border-radius:50%;background:var(--surface);color:var(--text);font-size:22px;cursor:pointer;}
 #team .team-controls button:disabled{opacity:.35;cursor:default;}
 #team .team-controls button:focus-visible,#team .team-track:focus-visible{outline:2px solid #b78a45;outline-offset:2px;}
-@media(max-width:600px){#team .team-track,#team .team-controls{max-width:400px;}}
-
-/* Equal team card layout: consistent portrait, title, role and description anchors */
-#team .team-track .team-profile{align-items:start;align-content:start;}
-#team .team-track .team-portrait{align-self:start;aspect-ratio:3/4;}
-#team .team-details{display:grid;grid-template-rows:minmax(2.3em,auto) minmax(3em,auto) minmax(3em,auto) auto;align-content:start;align-items:start;}
-#team .team-details h3{min-height:1.15em;margin:0 0 10px;}
-#team .team-details .team-roles{min-height:3em;margin:0 0 18px;}
-#team .team-details .team-event{min-height:3em;margin:0 0 10px;}
-#team .team-details .team-bio{margin:0;}
 @media(max-width:600px){
-#team .team-track .team-profile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-content:start;}
-#team .team-track .team-portrait{width:min(100%,240px);max-width:240px;margin:0 auto;}
-#team .team-details{width:100%;grid-template-rows:auto auto auto auto;}
-#team .team-details h3{min-height:2.3em;margin:0 0 10px;}
-#team .team-details .team-roles{min-height:3em;margin:0 0 18px;}
-#team .team-details .team-event{min-height:3em;margin:0 0 10px;}
+#team .team-track,#team .team-controls{max-width:400px;}
+#team .team-track .team-profile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:20px;padding:18px;}
+#team .team-track .team-portrait{width:min(100%,240px);margin:0 auto;}
+#team .team-details{text-align:center;width:100%;}
+#team .team-details .team-roles{font-size:13px;}
+#team .team-details .team-bio{font-size:14px;}
 }
 </style>
 </head>
@@ -456,6 +443,24 @@ const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLe
 const move=dir=>track.scrollBy({left:dir*step(),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
 track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+})();
+</script>
+<script id="team-align-rows">
+(function(){
+ const track=document.getElementById('teamTrack');if(!track)return;
+ const cards=[...track.querySelectorAll('.team-profile')];
+ const selectors=['h3','.team-roles','.team-event','.team-bio'];
+ let lastWidth=0;
+ function align(){
+  const groups=selectors.map(sel=>cards.map(c=>c.querySelector('.team-details '+sel)).filter(Boolean));
+  groups.flat().forEach(el=>el.style.minHeight='0px');
+  groups.forEach(group=>{const height=Math.max(...group.map(el=>el.getBoundingClientRect().height));group.forEach(el=>el.style.minHeight=Math.ceil(height)+'px');});
+ }
+ function resize(){if(track.clientWidth!==lastWidth){lastWidth=track.clientWidth;align();}}
+ window.addEventListener('resize',resize);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(track);
+ if(document.fonts)document.fonts.ready.then(align);
+ align();
 })();
 </script>
 </body>
