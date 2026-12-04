@@ -181,3 +181,74 @@ html:has(.archive-page){scroll-padding-top:76px}
 @media(min-width:761px){
   .archive-page .navbar .nav-links a,.archive-page .navbar .nav-links .nav-contact-link{color:#f0dfc8!important}
 }
+
+/* Archive material: one visual system, original card layouts and portrait dimensions. */
+body.archive-page {
+  --archive-bg:#18130f;
+  --archive-card:#241b14;
+  --archive-edge:#705039;
+  --archive-title:#ffdfa9;
+  --archive-copy:#efe0ce;
+  --archive-secondary:#d7c3ac;
+  background:var(--archive-bg)!important;
+  color:var(--archive-copy);
+}
+.archive-page main,
+.archive-page #artists,
+.archive-page #guests,
+.archive-page #media,
+.archive-page #hall,
+.archive-page #organizers{background:transparent!important;color:var(--archive-copy)}
+.archive-page #artists,.archive-page #guests,.archive-page #media,.archive-page #hall,.archive-page #organizers{
+  border-top:1px solid #493522;
+}
+.archive-page :is(#artists,#guests,#media,#hall) .section-head h2,
+.archive-page #organizers .organizers-card h2{
+  color:var(--archive-title)!important;text-shadow:none!important;
+  font-family:var(--serif);
+  letter-spacing:-.034em;
+}
+.archive-page :is(#artists,#guests,#media,#hall) .section-head .section-subtitle,
+.archive-page #guests .guests-scroll-hint{color:var(--archive-secondary)!important}
+.archive-page #hall .section-head .eyebrow{color:var(--gold)!important}
+.archive-page #artists .artist-card,
+.archive-page #guests .guest-card,
+.archive-page #media .media-team-card,
+.archive-page #organizers .organizers-card{
+  background:linear-gradient(148deg,#2c2118 0%,var(--archive-card) 64%,#211912 100%)!important;
+  color:var(--archive-copy)!important;
+  border-color:var(--archive-edge)!important;
+  box-shadow:0 10px 24px #100b0738!important;
+}
+.archive-page #artists .artist-card h3,
+.archive-page #guests .guest-card h3,
+.archive-page #media .media-team-card :is(h3,strong){color:var(--archive-title)!important}
+.archive-page #artists .artist-card :is(p,.artist-description),
+.archive-page #guests .guest-card .guest-description,
+.archive-page #media .media-team-card :is(.smooth-media-description,.media-team-person span,.smooth-representative-details span){
+  color:var(--archive-copy)!important
+}
+.archive-page #artists .artist-card .artist-genre,.archive-page #media .media-team-kicker{color:#eab972!important}
+.archive-page #artists .artist-photo,.archive-page #guests .guest-photo,.archive-page #media .media-team-photo{background-color:#302014;border-color:#a0774b!important}
+.archive-page #media .smooth-representative{background:#211912!important;border-color:#6d4d31!important}
+.archive-page #organizers .partner-placeholders>.partner-logo{background:transparent!important;border-color:#65472f!important}
+.archive-page #organizers .partner-placeholders .partner-caption strong{color:var(--archive-title)!important}
+.archive-page #organizers .partner-placeholders .partner-caption span{color:var(--archive-secondary)!important}
+.archive-page #guests .guests-grid{scrollbar-color:#ad7d41 #281b11!important}
+.archive-page #guests .guests-grid::-webkit-scrollbar-track{background:#281b11!important}
+.archive-page #guests .guests-grid::-webkit-scrollbar-thumb{background:#ad7d41!important;border-color:#281b11!important}
+.archive-page #hall .hall-wrapper{scrollbar-color:#ad7d41 #281b11!important}
+.archive-page #hall #hallContainer{
+  background:#251b14!important;color:var(--archive-copy)!important;
+  border-color:#795433!important;
+  box-shadow:0 10px 30px #110c0852!important;
+}
+.archive-page #hall :is(.seat-section h3,.diagram-row-number,.row-number){color:var(--archive-title)!important}
+.archive-page #hall .btn-zoom{background:#392818!important;color:#ffe1b0!important;border-color:#a97a4e!important}
+.archive-page #hall .btn-zoom:hover{background:#4b3320!important}
+.archive-page #hall :is(.seat,.seat-available):disabled{cursor:default}
+.archive-page :is(#artists,#guests,#media,#hall,#organizers) .section-head{scroll-margin-top:76px}
+@media(max-width:780px){
+  .archive-page .navbar .nav-links{background:#1e1711!important;border-color:#735035!important}
+  .archive-page .navbar .nav-links :is(a,button){color:#ffe7c0!important}
+}

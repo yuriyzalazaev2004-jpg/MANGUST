@@ -23,7 +23,71 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=dabro-hall-scroll-20261128">
-  <link rel="stylesheet" href="css/archive-redesign.css?v=20261204-restore">
+<style id="media-visual-repair">
+/* Media card repair: 23 Nov — unified visual system */
+.media-section .media-team-card,
+.media-section .smooth-media-combined {color:#f6f1e9!important;}
+.media-section .media-team-card h3,
+.media-section .media-team-card strong {color:#fff6e9!important;}
+.media-section .media-team-card span,
+.media-section .media-team-card .smooth-media-description {color:#e9e1d7!important;}
+.media-section .media-team-card .media-team-kicker {color:#f1c36a!important;}
+.media-section .media-team-brand {display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;}
+.media-section .media-logo-panel {
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:210px!important;min-width:210px!important;height:85px!important;
+ padding:12px 18px!important;box-sizing:border-box!important;
+ border-radius:14px!important;background:#f7f4ed!important;
+ box-shadow:0 4px 18px rgba(0,0,0,.16)!important;
+}
+.media-section .media-logo-panel img {
+ display:block!important;width:100%!important;max-width:175px!important;
+ height:61px!important;max-height:61px!important;object-fit:contain!important;
+}
+.media-section .smooth-media-combined {display:block!important;padding:28px!important;}
+.media-section .smooth-media-combined .smooth-media-heading {display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:wrap!important;margin-bottom:18px!important;}
+.media-section .smooth-media-combined .smooth-media-heading h3 {margin:0!important;color:#fff6e9!important;}
+.media-section .smooth-media-combined .smooth-media-description {font-size:15px!important;line-height:1.65!important;margin:0 0 24px!important;opacity:1!important;}
+.media-section .smooth-media-combined .smooth-media-representatives {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;}
+.media-section .smooth-media-combined .smooth-representative {
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:18px!important;padding:16px!important;min-width:0!important;
+ background:rgba(255,255,255,.055)!important;
+ border:1px solid rgba(233,199,127,.22)!important;border-radius:18px!important;
+}
+.media-section .smooth-media-combined .smooth-representative .media-team-photo {
+ width:150px!important;min-width:150px!important;max-width:150px!important;
+ height:150px!important;flex:0 0 150px!important;border-radius:50%!important;
+ overflow:hidden!important;border:2px solid rgba(233,199,127,.7)!important;
+}
+.media-section .smooth-media-combined .smooth-representative .media-team-photo img {width:100%!important;height:100%!important;object-fit:cover!important;}
+.media-section .smooth-media-combined .smooth-representative-details {display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;}
+.media-section .smooth-media-combined .smooth-representative-details strong {display:block!important;font-size:18px!important;line-height:1.3!important;}
+.media-section .smooth-media-combined .smooth-representative-details span {display:block!important;font-size:14px!important;line-height:1.4!important;}
+.media-section .smooth-media-combined .media-team-photo--placeholder {background:#222c3c!important;}
+.media-section .smooth-media-combined .media-team-photo--placeholder span {color:#e9c77f!important;}
+@media(max-width:900px){.media-section .smooth-media-combined .smooth-media-representatives {grid-template-columns:1fr!important;}}
+@media(max-width:600px){
+ .media-section .smooth-media-combined{padding:20px!important;}
+ .media-section .smooth-media-combined .smooth-media-heading{flex-direction:column!important;text-align:center!important;}
+ .media-section .smooth-media-combined .smooth-representative{flex-direction:column!important;text-align:center!important;}
+ .media-section .smooth-media-combined .smooth-representative-details{align-items:center!important;}
+ .media-section .media-logo-panel{width:190px!important;min-width:190px!important;}
+}
+
+/* TV logo above the portrait, without changing the other media cards */
+.media-section .media-tv-card {display:flex!important;align-items:center!important;gap:28px!important;}
+.media-section .media-tv-card .media-tv-visual {display:flex!important;flex:0 0 210px!important;flex-direction:column!important;align-items:center!important;gap:18px!important;min-width:0!important;}
+.media-section .media-tv-card .media-tv-visual .media-logo-panel {width:210px!important;min-width:0!important;}
+.media-section .media-tv-card .media-tv-visual .media-team-photo {flex:none!important;margin:0!important;}
+.media-section .media-tv-card .media-team-info {min-width:0!important;flex:1!important;}
+@media(max-width:600px){
+.media-section .media-tv-card {flex-direction:column!important;align-items:center!important;text-align:center!important;}
+.media-section .media-tv-card .media-tv-visual {flex:0 0 auto!important;width:100%!important;}
+.media-section .media-tv-card .media-team-info {width:100%!important;}
+}
+</style>
+  <link rel="stylesheet" href="css/archive-redesign.css?v=20261204-unified">
 </head>
 <body class="archive-page"><a class="skip" href="#main">К содержанию</a>
 <nav class="navbar">
@@ -51,7 +115,7 @@
 </section>
 <nav class="arc-anchorbar" aria-label="Разделы архива"><div class="arc-wrap"><a href="#event">О вечере</a><a href="#artists">Программа</a><a href="#guests">Гости</a><a href="#media">Медиа</a><a href="#hall">Схема зала</a><a href="#organizers">Партнёры</a><a href="#reviews">Отзывы</a></div></nav>
 <section id="event" class="arc-wrap arc-section arc-event" aria-labelledby="event-title">
-<div><p class="arc-kicker">МУЗЫКАЛЬНЫЙ ВЕЧЕР</p><h2 id="event-title">Благотворительный<br class="arc-desktop-break"> вечер «ДаБро»</h2><p class="arc-lead">Концерт и награждение волонтёров к Международному дню волонтёра.</p></div>
+<div><p class="arc-kicker">МУЗЫКАЛЬНЫЙ ВЕЧЕР</p><h2 id="event-title">Благотворительный<br class="arc-desktop-break"> музыкальный вечер «ДаБро»</h2><p class="arc-lead">Концерт и награждение волонтёров к Международному дню волонтёра.</p></div>
 <dl class="arc-event-card"><div class="arc-event-card-top"><span class="arc-status"><span>●</span> Завершён</span><span class="arc-muted">12+</span></div>
 <div><dt>КОНЦЕРТ</dt><dd>3 декабря 2026 года</dd></div><div><dt>ПЛОЩАДКА</dt><dd>«Золотое кольцо»<small>Тимирязевская улица, 17 · Москва</small></dd></div><div><dt>ВРЕМЯ</dt><dd>19:00–20:30 <small>Сбор гостей с 18:00</small></dd></div></dl>
 </section>
@@ -161,13 +225,48 @@
         </article>
       </div>
     </section>
-<section id="media" class="arc-wrap arc-section">
-<div class="arc-section-head"><div><p class="arc-kicker">В КАДРЕ</p><h2>Медиа</h2></div><p>Команды и люди, освещавшие событие.</p></div>
-<div class="arc-media-grid">
-<article class="arc-media"><div class="arc-media-head"><div class="arc-medialogo"><img src="images/redesign/archive/partners/dolgoprudny-tv.webp" alt=""></div><div><p class="arc-kicker">ТЕЛЕКАНАЛ</p><h3>«Долгопрудный»</h3></div></div><p>Съёмочная группа</p><ul><li><img src="images/redesign/archive/guests/inga-pankratova.webp" alt=""><span><strong>Инга Панкратова</strong><small>Шеф-редактор</small></span></li><li><span class="arc-avatar">СВ</span><span><strong>Сергей Валюков</strong><small>Оператор</small></span></li></ul></article>
-<article class="arc-media"><div class="arc-media-head"><div class="arc-medialogo"><img src="images/redesign/archive/partners/smooth-lifestyle-media.svg" alt=""></div><div><p class="arc-kicker">МЕДИАПАРТНЁР</p><h3>Smooth Lifestyle Media</h3></div></div><p>Международный медиапроект: музыка от оперы до рока, интервью, новости, передачи и прямые эфиры.</p><ul><li><img src="images/redesign/archive/guests/pavel-sukhorukov.webp" alt=""><span><strong>Павел Сухоруков</strong><small>Телерадиоведущий, корреспондент</small></span></li><li><img src="images/redesign/archive/guests/svyatoslav-dementyev.webp" alt=""><span><strong>Святослав Дементьев</strong><small>Программный директор медиа</small></span></li></ul></article>
-<article class="arc-media"><div class="arc-media-head"><div class="arc-medialogo arc-photoicon" aria-hidden="true">◎</div><div><p class="arc-kicker">ФОТО</p><h3>Фотосъёмка</h3></div></div><p>Фотограф мероприятия</p><ul><li><img src="images/redesign/archive/media/mikhail-terekhin.webp" alt=""><span><strong>Михаил Терёхин</strong><small>Фотограф</small></span></li></ul></article>
-</div>
+<section class="media-section" id="media">
+      <div class="section-head left-head">
+        <h2 class="section-title">Медиа</h2>
+      </div>
+      <div class="media-team-card media-tv-card">
+        <div class="media-tv-visual">
+          <div class="media-logo-panel"><img src="images/partners/dolgoprudny-tv.png" alt="Логотип телеканала «Долгопрудный»" loading="lazy"></div>
+          <div class="media-team-photo"><img src="images/guests/inga-pankratova.png" alt="Инга Панкратова — шеф-редактор телеканала «Долгопрудный»" loading="lazy"></div>
+        </div>
+        <div class="media-team-info">
+          <p class="media-team-kicker">Телеканал «Долгопрудный»</p>
+          <h3>Съёмочная группа</h3>
+          <div class="media-team-person"><strong>Инга Панкратова</strong><span>Шеф-редактор телеканала «Долгопрудный»</span></div>
+          <div class="media-team-person"><strong>Сергей Валюков</strong><span>Оператор телеканала «Долгопрудный»</span></div>
+        </div>
+      </div>
+      <div class="media-team-card smooth-media-card smooth-media-combined">
+        <div class="smooth-media-inner">
+          <div class="smooth-media-heading">
+            <div class="media-logo-panel smooth-logo-panel"><img src="images/partners/smooth-lifestyle-media.svg" alt="Логотип Smooth Lifestyle Media" loading="lazy"></div>
+            <div><p class="media-team-kicker">Медиапартнёр</p><h3>Smooth Lifestyle Media</h3></div>
+          </div>
+          <p class="smooth-media-description">Международный медиапроект с музыкой от оперы до рока, интервью, новостями, прямыми эфирами и передачами о семье, психологии, отношениях и успехе. Корреспонденты проекта освещают события в разных городах и странах.</p>
+          <div class="smooth-media-representatives">
+            <div class="smooth-representative">
+              <div class="media-team-photo"><img src="images/guests/pavel-sukhorukov.png" alt="Павел Сухоруков" loading="lazy"></div>
+              <div class="smooth-representative-details"><strong>Павел Сухоруков</strong><span>Телерадиоведущий, корреспондент</span></div>
+            </div>
+            <div class="smooth-representative">
+              <div class="media-team-photo"><img src="images/guests/svyatoslav-dementyev.png" alt="Святослав Дементьев" loading="lazy"></div>
+              <div class="smooth-representative-details"><strong>Святослав Дементьев</strong><span>Программный директор медиа</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="media-team-card media-photographer-card">
+        <div class="media-team-photo"><img src="images/media/mikhail-terekhin.png" alt="Михаил Терёхин — фотограф" loading="lazy"></div>
+        <div class="media-team-info">
+          <h3>Михаил Терёхин</h3>
+          <div class="media-team-person"><span>Фотограф мероприятия</span></div>
+        </div>
+      </div>
 </section>
 <section id="support" class="arc-wrap arc-section arc-history"><div><p class="arc-kicker">ИСТОРИЯ СОБЫТИЯ</p><h2>Цель вечера</h2></div><p>Вечер объединил концертную программу, благотворительную инициативу и церемонию награждения волонтёров. Событие завершилось 3 декабря 2026 года. Эта страница хранит сведения о нём.</p></section>
 <section class="hall-section" id="hall">
@@ -185,16 +284,22 @@
       </div></div>
       <button class="btn-zoom" id="btnZoom" type="button" aria-controls="hallContainer" aria-pressed="false">Увеличить схему</button>
     </section>
-<section id="organizers" class="arc-wrap arc-section">
-<div class="arc-section-head"><div><p class="arc-kicker">ВМЕСТЕ</p><h2>Организаторы<br>и партнёры</h2></div><p>Команды и организации, участвовавшие в подготовке события.</p></div>
-<div class="arc-partner-grid"><article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/organizer-1.webp" loading="lazy" alt=""></div><strong>Организатор</strong></article>
-<article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/organizer-2.webp" loading="lazy" alt=""></div><strong>Передовица «Доцента»</strong><span>Военкоры</span></article>
-<article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/optomaksus.webp" loading="lazy" alt=""></div><strong>OPTOMAKSUS</strong><span>Торговая компания электроники</span></article>
-<article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/dolgoprudny-tv.webp" loading="lazy" alt=""></div><strong>Телеканал «Долгопрудный»</strong></article>
-<a class="arc-partner" href="https://medalgigant.ru/" target="_blank" rel="noopener noreferrer"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/zavod-nagrad.webp" loading="lazy" alt=""></div><strong>Завод Наград ↗</strong></a>
-<a class="arc-partner" href="https://psp.ru/" target="_blank" rel="noopener noreferrer"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/psp.webp" loading="lazy" alt=""></div><strong>ПСП ↗</strong><span>Производственное предприятие</span></a>
-<article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/yuma.svg" loading="lazy" alt=""></div><strong>Светотехника</strong></article></div>
-</section>
+<section class="organizers-section" id="organizers">
+      <div class="organizers-card">
+        <div>
+          <h2>Организаторы и партнёры</h2>
+        </div>
+        <div class="partner-placeholders" aria-label="Место для логотипов партнёров">
+          <div class="partner-logo"><img src="images/partners/organizer-1.png" alt="Логотип первого организатора" loading="lazy"></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/organizer-2.png" alt="Логотип Передовицы Доцента" loading="lazy"><div class="partner-caption"><strong>Передовица Доцента</strong><span>Военкоры</span></div></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/optomaksus.png" alt="Логотип OPTOMAKSUS" loading="lazy"><div class="partner-caption"><strong>OPTOMAKSUS</strong><span>Торговая компания электроники</span></div></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/dolgoprudny-tv.png" alt="Логотип телеканала Долгопрудный" loading="lazy"><div class="partner-caption"><strong>Телеканал «Долгопрудный»</strong></div></div>
+          <a class="partner-logo partner-logo--zavod" href="https://medalgigant.ru/" target="_blank" rel="noopener noreferrer" aria-label="Завод Наград — сайт партнёра"><img src="images/partners/zavod-nagrad.png" alt="Логотип Завода Наград" loading="lazy"><div class="partner-caption"><strong>Завод Наград</strong></div></a>
+          <a class="partner-logo partner-logo--zavod" href="https://psp.ru/" target="_blank" rel="noopener noreferrer" aria-label="Производственное предприятие ПСП — сайт партнёра"><img src="images/partners/psp.png" alt="Логотип производственного предприятия ПСП" loading="lazy"><div class="partner-caption"><strong>Производственное предприятие «ПСП»</strong></div></a>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/yuma.svg" alt="Логотип ЮМА" loading="lazy"><div class="partner-caption"><strong>Светотехника</strong></div></div>
+        </div>
+      </div>
+    </section>
 <section id="reviews" class="arc-wrap arc-section"><div class="arc-reviews">
 <div><p class="arc-kicker">ОБРАТНАЯ СВЯЗЬ</p><h2>Отзывы о вечере</h2><p>Здесь появятся отзывы гостей после проверки организаторами.</p></div>
 <a class="arc-button" href="index.html#reviews">Оставить отзыв <span aria-hidden="true">↗</span></a>
