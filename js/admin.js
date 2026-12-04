@@ -288,11 +288,7 @@ function renderRows(rows) {
       <td><a class="contact-link" href="tel:${escapeAttr(row.phone)}">${escapeHtml(row.phone)}</a></td>
       <td><a class="contact-link" href="mailto:${escapeAttr(row.email)}">${escapeHtml(row.email)}</a></td>
       <td><div class="seat-list">${row.seats.map(seat => `<span class="seat-chip">${escapeHtml(formatSeat(seat))}</span>`).join('')}</div></td>
-      <td>${escapeHtml(formatDate(row.created_at))}</td><td><button type="button" class="danger-btn delete-booking" data-id="${escapeAttr(row.id)}">Удалить бронь</button></td>`;
-    if(row.full_name==='Резерв организаторов'){
-      const td=tr.lastElementChild, btn=document.createElement('button');btn.type='button';btn.className='secondary-btn';btn.textContent='Пригласить гостя';btn.addEventListener('click',()=>inviteReserved(row.id));td.prepend(btn);
-    }
-    tr.querySelector(".delete-booking")?.addEventListener("click",()=>deleteBooking(row.id,row.full_name));
+      <td>${escapeHtml(formatDate(row.created_at))}</td>`;
     tableBody.appendChild(tr);
   });
 }
