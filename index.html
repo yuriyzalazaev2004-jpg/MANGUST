@@ -95,6 +95,21 @@
 #team .team-details .team-bio{font-size:14px;}
 }
 </style>
+<style id="mobile-hero-warm">
+@media (max-width:760px) {
+  #top .hero {background:#f7eddc!important;isolation:isolate;}
+  #top .hero .hero-media img {filter:brightness(1.09) saturate(.88) contrast(.96)!important;object-position:68% top!important;}
+  #top .hero .hero-overlay {background:linear-gradient(180deg,rgba(251,241,222,.12) 0%,rgba(250,239,219,.33) 25%,rgba(250,240,222,.88) 53%,#faf2e3 90%,#faf2e3 100%)!important;opacity:1!important;mix-blend-mode:normal!important;}
+  #top .hero .hero-inner {min-height: min(720px,calc(100svh - 64px))!important;padding:0 20px 30px!important;}
+  #top .hero .hero-content {padding:clamp(170px,30vh,250px) 0 0!important;}
+  #top .hero .hero-subtitle {display:inline-flex!important;width:fit-content!important;background:rgba(27,36,35,.82)!important;color:#f5d69b!important;padding:9px 13px!important;border-radius:8px!important;border:1px solid rgba(238,197,138,.55)!important;font-size:clamp(13px,3.8vw,18px)!important;letter-spacing:.015em!important;text-shadow:none!important;}
+  #top .hero .hero-title {color:#70451f!important;text-shadow:none!important;hyphens:none!important;}
+  #top .hero .hero-desc {color:#514135!important;text-shadow:none!important;}
+  #top .hero .donation-caption {color:#715a43!important;text-shadow:none!important;}
+  #top .hero .hero-actions .btn-primary {background:#fffaf1!important;color:#553b27!important;border:1px solid #e0cba9!important;border-radius:999px!important;box-shadow:0 5px 16px #805a2420!important;}
+  #top .hero .hero-actions .btn-donate-hero {background:linear-gradient(110deg,#8c521e,#c89348 55%,#945a23)!important;color:#fffaf1!important;border:1px solid #d5ab70!important;border-radius:999px!important;}
+}
+</style>
 </head>
 <body>
   <nav class="navbar">
