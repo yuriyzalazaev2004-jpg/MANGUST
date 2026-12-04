@@ -18,6 +18,7 @@ const lastBooking = document.getElementById('lastBooking');
 const adminIdentity = document.getElementById('adminIdentity');
 
 let allRows = [];
+let currentGuestPdf = null;
 let session = null;
 
 function configured() {
@@ -210,6 +211,7 @@ async function openDashboard(current) {
 }
 
 function showLogin() {
+  clearGuestPdf();
   dashboardView.classList.add('hidden');
   loginView.classList.remove('hidden');
   allRows = [];
@@ -590,12 +592,60 @@ if (dashboardView && document.getElementById('contactMessages')) {
     setContactMessageNotice('');
   }).observe(dashboardView, {attributes:true, attributeFilter:['class']});
 }
-function exportPdf(){
- if(!allRows.length){alert('Нет бронирований для PDF.');return;}
- const w=window.open('','_blank');if(!w){alert('Разрешите всплывающие окна для печати PDF.');return;}
- const body=allRows.map(r=>`<tr><td>${escapeHtml(r.full_name)}</td><td>${escapeHtml(r.phone)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.seats.map(formatSeat).join('; '))}</td><td>${escapeHtml(formatDate(r.created_at))}</td></tr>`).join('');
- w.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Гости ДаБро</title><style>body{font:12px Arial;padding:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left}h1{color:#98701d}@page{size:A4 landscape;margin:12mm}</style></head><body><h1>ДаБро — список гостей</h1><p>3 декабря · 19:00–20:30 · Москва, Тимирязевская, 17</p><table><thead><tr><th>ФИО</th><th>Телефон</th><th>Email</th><th>Места</th><th>Дата брони</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
- w.document.close();
+function clearGuestPdf() {
+  if (currentGuestPdf) URL.revokeObjectURL(currentGuestPdf.url);
+  currentGuestPdf = null;
+  ['pdfDownloadLink','pdfOpenLink'].forEach(id => document.getElementById(id)?.removeAttribute('href'));
+  const box=document.getElementById('pdfFallback');
+  if (box) box.hidden=true;
+  const share=document.getElementById('pdfShareButton');
+  if (share) { share.hidden=true; share.onclick=null; }
+  const status=document.getElementById('pdfStatus');
+  if (status) status.textContent='';
+}
+
+function exportPdf() {
+  if (dashboardView.classList.contains('hidden')) return;
+  clearGuestPdf();
+  const status=document.getElementById('pdfStatus');
+  const box=document.getElementById('pdfFallback');
+  const download=document.getElementById('pdfDownloadLink');
+  const opener=document.getElementById('pdfOpenLink');
+  const share=document.getElementById('pdfShareButton');
+  if (!status || !box || !download || !opener) return;
+  if (!allRows.length) {
+    status.textContent='Список пока пуст или ещё загружается. Обновите данные и попробуйте снова.';
+    return;
+  }
+  try {
+    const rows=allRows.map(r=>[r.full_name,r.phone,r.email,r.seats.map(formatSeat).join('; '),formatDate(r.created_at)]);
+    const blob=window.DaBroGuestPdf.build(rows);
+    const filename='DaBro-guest-list-'+new Date().toISOString().slice(0,10)+'.pdf';
+    const url=URL.createObjectURL(blob);
+    currentGuestPdf={url,blob,filename};
+    download.href=url;
+    download.download=filename;
+    opener.href=url;
+    if (share) {
+      share.hidden=true;
+      if (typeof File==='function' && typeof navigator.share==='function' && typeof navigator.canShare==='function') {
+        try {
+          const file=new File([blob],filename,{type:'application/pdf'});
+          if (navigator.canShare({files:[file]})) {
+            share.hidden=false;
+            share.onclick=async()=>{if(currentGuestPdf?.url!==url)return;try{await navigator.share({files:[file]});}catch(error){if(error?.name!=='AbortError')status.textContent='Не удалось поделиться. Нажмите «Открыть PDF» и сохраните файл вручную.';}};
+          }
+        } catch { /* The download and viewer links remain available. */ }
+      }
+    }
+    box.hidden=false;
+    status.textContent='PDF готов. Если файл не скачался автоматически, откройте его по ссылке ниже.';
+    // Synchronous click keeps the original user gesture, including in mobile browsers.
+    download.click();
+  } catch {
+    clearGuestPdf();
+    status.textContent='Не удалось сформировать PDF. Обновите страницу и попробуйте снова.';
+  }
 }
 
 async function inviteReserved(id){

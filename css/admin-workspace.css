@@ -86,3 +86,8 @@ body{background:var(--workspace-paper)!important;color:var(--workspace-ink)!impo
 .message-entry-meta a{color:#754923;text-underline-offset:2px}
 .message-entry-actions{margin-top:8px}
 .message-entry-actions button:disabled{opacity:.6;cursor:progress}
+.archive-pdf-result #pdfStatus{margin:0 0 8px;font-size:13px;color:#60452d}
+.archive-pdf-result #pdfStatus:empty{display:none}
+.archive-pdf-result #pdfFallback:not([hidden]){margin:0 0 13px;justify-content:flex-start}
+.archive-pdf-result #pdfFallback[hidden],.archive-pdf-result #pdfShareButton[hidden]{display:none!important}
+.archive-pdf-result a.secondary-btn{display:inline-flex;align-items:center;text-decoration:none}

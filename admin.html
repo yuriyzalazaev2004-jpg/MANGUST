@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css?v=vip-map-2">
 <link rel="stylesheet" href="css/admin-redesign.css?v=20261204-1">
-<link rel="stylesheet" href="css/admin-workspace.css?v=20261204-2">
+<link rel="stylesheet" href="css/admin-workspace.css?v=20261204-pdf">
 <link rel="stylesheet" href="css/admin-analytics.css?v=20261204-1">
 </head>
 <body>
@@ -72,6 +72,14 @@
 <section class="admin-section admin-archive" id="admin-archive" data-workspace-panel aria-labelledby="archiveTitle" hidden>
       <p class="admin-eyebrow">История проекта</p>
       <div class="workspace-section-heading"><h2 id="archiveTitle" tabindex="-1">Прошедшие мероприятия</h2><div class="workspace-exports" aria-label="Экспорт бронирований"><button class="secondary-btn" id="pdfButton" type="button">Скачать PDF</button><button class="secondary-btn" id="exportButton" type="button">Скачать CSV</button></div></div>
+      <div class="archive-pdf-result">
+        <p id="pdfStatus" role="status" aria-live="polite"></p>
+        <div id="pdfFallback" class="workspace-exports" hidden>
+          <a id="pdfDownloadLink" class="secondary-btn">Скачать ещё раз</a>
+          <a id="pdfOpenLink" class="secondary-btn" target="_blank" rel="noopener noreferrer">Открыть PDF</a>
+          <button type="button" class="secondary-btn" id="pdfShareButton" hidden>Поделиться PDF</button>
+        </div>
+      </div>
       <p class="workspace-event-label"><strong>Музыкальный вечер «ДаБро»</strong> <span class="admin-archive-tag">Завершён</span></p><p class="muted admin-intro">История бронирований и приглашений. Доступно только чтение и экспорт.</p><div class="stats-grid">
         <article class="stat-card">
           <span>Бронирований</span>
@@ -144,7 +152,9 @@
   </main>
 
   <script src="js/config.js?v=10"></script>
-  <script src="js/admin.js?v=20261204-2"></script>
+  <script src="js/guest-pdf-font.js?v=20261204-1"></script>
+  <script src="js/guest-pdf.js?v=20261204-1"></script>
+  <script src="js/admin.js?v=20261204-pdf"></script>
 <script src="js/admin-reviews.js?v=20261204-1"></script>
 <script src="js/admin-workspace.js?v=20261204-1"></script>
 <script src="js/admin-analytics.js?v=20261204-1"></script>
