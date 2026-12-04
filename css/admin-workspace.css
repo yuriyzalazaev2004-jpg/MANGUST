@@ -1,0 +1,69 @@
+/* Approved graphite rail and parchment workspace. Only the active view is laid out. */
+:root{--rail:224px;--workspace-paper:#f6f0e5;--workspace-ink:#2a221c;--workspace-border:#ded1c1;--workspace-accent:#8c5c37}
+body{background:var(--workspace-paper)!important;color:var(--workspace-ink)!important}
+.admin-shell{width:100%;margin:0;padding:0;max-width:none}
+.dashboard{min-width:0;min-height:100vh}
+[data-workspace-panel][hidden]{display:none!important}
+.dashboard-header{align-items:flex-end;justify-content:space-between}
+.dashboard-header h1{margin-top:5px}
+.dashboard-header .back-link{display:none}
+.dashboard-header .muted{overflow-wrap:anywhere}
+.admin-rail{overflow-y:auto;min-height:0}
+.admin-rail nav a[aria-current=location]{box-shadow:inset 3px 0 #e1b382;background:#392b21;color:#fff4e7}
+.admin-rail nav a[aria-current=location] span{color:#ffd7a3}
+.workspace-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.workspace-tile.table-card{display:flex;position:relative;flex-direction:column;align-items:flex-start;gap:6px;min-height:166px;padding:17px 19px;text-decoration:none!important;overflow-wrap:anywhere;background:#fffaf2!important;border:1px solid var(--workspace-border)!important;border-radius:8px!important;box-shadow:none!important}
+.workspace-tile.table-card:hover{background:#fffcf6!important;border-color:#ab7b52!important}
+.workspace-tile-index{color:#875731;font-size:12px;font-weight:800;letter-spacing:.13em}
+.workspace-tile strong{font:700 clamp(20px,2.1vw,28px)/1.12 Georgia,serif;color:#33251c;padding-right:25px}
+.workspace-tile>span:not(.workspace-tile-index):not(.workspace-tile-arrow):not(.workspace-tile-result){font-size:13px;color:#62554a}
+.workspace-tile-result{color:#754923;font-size:13px;font-weight:700;margin-top:auto;padding-top:6px}
+.workspace-tile-result b{font:700 19px/1 Georgia,serif}
+.workspace-tile-arrow{position:absolute;right:16px;top:15px;color:#8f613e;font-size:22px}
+.workspace-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.workspace-section-heading h2{flex:1 1 270px;min-width:0}
+.workspace-exports{display:flex;gap:6px;flex-wrap:wrap}
+.workspace-event-label{margin-top:11px}
+.workspace-event-label .admin-archive-tag{margin-left:3px}
+#admin-archive{padding:0}
+#admin-archive h2{font-size:clamp(26px,4vw,47px)}
+#admin-archive .table-card,#admin-messages,#admin-reviews .table-card,#dashboardView .stat-card{border:1px solid var(--workspace-border)!important;border-radius:8px!important;box-shadow:none!important;background:#fffaf2!important}
+#admin-archive h3{margin:0 0 3px;font:700 clamp(19px,2.15vw,25px)/1.16 Georgia,serif}
+#admin-archive h4{margin:15px 0 5px}
+#admin-archive .stats-grid{margin:13px 0}
+#admin-archive .table-toolbar{gap:9px}
+#admin-archive .search-box{display:block;width:min(360px,100%);min-width:0}
+#admin-archive .search-box input{width:100%;min-width:0;min-height:44px}
+#admin-archive .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#admin-archive .table-wrap table{min-width:680px}
+#admin-archive .table-wrap tbody td{overflow-wrap:anywhere}
+#admin-archive .invitation-admin{padding:17px 18px}
+.workspace-table-hint{display:none;margin:0;padding:0 15px 8px;color:#665d52;font-size:12px}
+#contactMessages .message-entry:last-child,#invitationList .invite-entry:last-child{border-bottom:0!important}
+#contactMessages p,#invitationList p{overflow-wrap:anywhere}
+[data-workspace-panel] h2:focus-visible,.table-wrap:focus-visible,.workspace-tile:focus-visible{outline:2px solid #a47645;outline-offset:3px}
+@media(max-width:850px){
+  .dashboard-header{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;flex-direction:row;margin-bottom:16px}
+  .dashboard-header .back-link{display:inline}
+  .dashboard-header .header-actions{margin-top:0}
+  .admin-rail{position:sticky;top:0;z-index:5;overflow:visible;margin-bottom:14px;padding-top:9px;padding-bottom:7px;box-shadow:0 5px 13px #32221924}
+  .admin-rail nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:4px}
+  .admin-rail nav a{min-width:0;min-height:44px;justify-content:center;text-align:center;padding:6px 2px;font-size:clamp(10px,2.8vw,13px);line-height:1.15;white-space:nowrap;gap:3px}
+  .admin-rail nav a[aria-current=location]{box-shadow:inset 0 -2px #e1b382}
+  .dashboard{padding-inline:15px}
+  .workspace-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #admin-archive .table-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+  .workspace-table-hint{display:block}
+  #admin-archive .invitation-admin{padding:13px}
+}
+@media(max-width:495px){
+  .workspace-overview-grid{grid-template-columns:1fr}
+  .workspace-tile.table-card{min-height:0;padding:13px 15px}
+  .admin-rail nav a span{display:none}
+  .dashboard-header h1{font-size:clamp(27px,8.7vw,41px)}
+  .dashboard-header .muted{font-size:12px}
+  .admin-section h2{overflow-wrap:anywhere}
+  .header-actions button,.workspace-exports button,.review-actions button,.review-statuses button{min-height:44px}
+  #admin-reviews .review-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #admin-reviews .review-stats .stat-card span{overflow-wrap:anywhere}
+}

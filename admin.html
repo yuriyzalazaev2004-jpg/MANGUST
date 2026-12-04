@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Админ-панель — ДаБро</title>
+  <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css?v=vip-map-2">
-<link rel="stylesheet" href="css/moderation-panel.css?v=20261204-2">
+<link rel="stylesheet" href="css/admin-redesign.css?v=20261204-1">
+<link rel="stylesheet" href="css/admin-workspace.css?v=20261204-1">
 </head>
 <body>
   <main class="admin-shell">
@@ -16,11 +18,11 @@
       <a class="back-link" href="index.html">← На сайт</a>
       <div class="brand-kicker">ДаБро</div>
       <h1>Панель проекта</h1>
-      <p class="login-copy">Вход только для организатора концерта.</p>
+      <p class="login-copy">Вход в рабочую зону для организаторов проекта.</p>
 
       <form id="loginForm" class="login-form">
         <label>
-          <span>Email</span>
+          <span>Электронная почта</span>
           <input id="adminEmail" type="email" autocomplete="username" required placeholder="organizer@example.ru">
         </label>
         <label>
@@ -33,21 +35,36 @@
     </section>
 
     <section class="dashboard hidden" id="dashboardView">
-      <header class="dashboard-header" id="admin-overview">
+      <aside class="admin-rail">
+<a class="admin-rail-brand" href="#admin-overview">ДаБро</a><p>Рабочая зона</p>
+<nav aria-label="Разделы панели организатора" data-workspace-nav>
+<a href="#admin-overview" aria-current="location"><span aria-hidden="true">▦</span> Обзор</a><a href="#admin-archive"><span aria-hidden="true">▤</span> Архив</a><a href="#admin-messages"><span aria-hidden="true">✉</span> Сообщения</a><a href="#admin-reviews"> Отзывы</a>
+</nav><a class="admin-rail-exit" href="index.html">На сайт ↗</a></aside><header class="dashboard-header">
         <div>
           <a class="back-link" href="index.html">← На сайт</a>
-          <div class="brand-kicker">ДаБро</div>
           <h1>Управление проектом</h1>
           <p id="adminIdentity" class="muted"></p>
         </div>
         <div class="header-actions">
-          <a class="secondary-btn review-shortcut" href="#admin-reviews">Отзывы</a><button class="secondary-btn" id="refreshButton" type="button">Обновить</button>
-          <button class="secondary-btn" id="pdfButton" type="button">Скачать PDF</button><button class="secondary-btn" id="exportButton" type="button">Скачать CSV</button>
+          <button class="secondary-btn" id="refreshButton" type="button">Обновить данные</button>
           <button class="danger-btn" id="logoutButton" type="button">Выйти</button>
         </div>
       </header>
 
-      <section class="table-card"><h2>Сообщения организаторам</h2><div id="contactMessages">Загрузка…</div></section><details class="table-card" id="admin-archive" style="margin-top:24px"><summary style="cursor:pointer;font-size:20px;font-weight:700">Прошедшие мероприятия — музыкальный вечер «ДаБро» · Завершён</summary><p class="muted">История бронирований и приглашений. Доступно только чтение и экспорт.</p><div class="stats-grid">
+      <section class="admin-section workspace-overview" id="admin-overview" data-workspace-panel aria-labelledby="overviewTitle">
+        <p class="admin-eyebrow">Рабочая зона</p>
+        <h2 id="overviewTitle" tabindex="-1">Обзор</h2>
+        <p class="muted admin-intro">Быстрый доступ к архиву, обращениям и отзывам.</p>
+        <div class="workspace-overview-grid">
+          <a class="table-card workspace-tile" href="#admin-archive"><strong>Архив</strong><span>Гости, брони, приглашения и экспорт.</span><span class="workspace-tile-result"><b data-workspace-mirror="bookingCount">—</b> <span>бронирований</span></span><span class="workspace-tile-arrow" aria-hidden="true">↗</span></a>
+          <a class="table-card workspace-tile" href="#admin-messages"><strong>Сообщения</strong><span>Обращения через форму связи на сайте.</span><span class="workspace-tile-result">Открыть обращения</span><span class="workspace-tile-arrow" aria-hidden="true">↗</span></a>
+          <a class="table-card workspace-tile" href="#admin-reviews"><strong>Отзывы</strong><span>Проверка, публикация и скрытие.</span><span class="workspace-tile-result">Перейти к модерации</span><span class="workspace-tile-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+<section class="admin-section admin-archive" id="admin-archive" data-workspace-panel aria-labelledby="archiveTitle" hidden>
+      <p class="admin-eyebrow">История проекта</p>
+      <div class="workspace-section-heading"><h2 id="archiveTitle" tabindex="-1">Прошедшие мероприятия</h2><div class="workspace-exports" aria-label="Экспорт бронирований"><button class="secondary-btn" id="pdfButton" type="button">Скачать PDF</button><button class="secondary-btn" id="exportButton" type="button">Скачать CSV</button></div></div>
+      <p class="workspace-event-label"><strong>Музыкальный вечер «ДаБро»</strong> <span class="admin-archive-tag">Завершён</span></p><p class="muted admin-intro">История бронирований и приглашений. Доступно только чтение и экспорт.</p><div class="stats-grid">
         <article class="stat-card">
           <span>Бронирований</span>
           <strong id="bookingCount">0</strong>
@@ -62,12 +79,10 @@
         </article>
       </div>
 
-      <section class="table-card invitation-admin"><h2>Персональные приглашения</h2><p class="muted">Архив ранее отправленных приглашений.</p><p id="inviteMessage" role="status"></p><div id="inviteLinkBox" class="hidden"><label>Персональная ссылка<input id="inviteLink" readonly></label><button id="inviteCopy" class="secondary-btn" type="button">Копировать ссылку</button></div><h3>Статусы приглашений</h3><div id="invitationList"></div></section>
-      
       <section class="table-card">
         <div class="table-toolbar">
           <div>
-            <h2>Список гостей</h2>
+            <h3 id="guestTableTitle">Список гостей</h3>
             <p class="muted">ФИО, контакты и все места в одной строке.</p>
           </div>
           <label class="search-box">
@@ -76,17 +91,18 @@
           </label>
         </div>
 
-        <div class="status-line" id="statusLine">Загрузка…</div>
+        <div class="status-line" id="statusLine" role="status">Загрузка…</div>
 
-        <div class="table-wrap">
+        <p class="workspace-table-hint">На телефоне таблицу можно прокручивать вправо.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="guestTableTitle">
           <table>
             <thead>
               <tr>
-                <th>ФИО</th>
-                <th>Телефон</th>
-                <th>Email</th>
-                <th>Места</th>
-                <th>Дата брони</th>
+                <th scope="col">ФИО</th>
+                <th scope="col">Телефон</th>
+                <th scope="col">Email</th>
+                <th scope="col">Места</th>
+                <th scope="col">Дата брони</th>
               </tr>
             </thead>
             <tbody id="bookingTableBody"></tbody>
@@ -95,17 +111,22 @@
 
         <div class="empty-state hidden" id="emptyState">Бронирований пока нет.</div>
       </section>
-    </details><section class="admin-section" id="admin-reviews" aria-labelledby="reviewTitle">
-<p class="admin-eyebrow">Обратная связь</p><h2 id="reviewTitle">Отзывы</h2><p class="muted admin-intro">Новые отзывы появятся на сайте только после публикации.</p>
+      <section class="table-card invitation-admin"><h3>Персональные приглашения</h3><p class="muted">Архив ранее отправленных приглашений.</p><p id="inviteMessage" role="status"></p><div id="inviteLinkBox" class="hidden"><label>Персональная ссылка<input id="inviteLink" readonly></label><button id="inviteCopy" class="secondary-btn" type="button">Копировать ссылку</button></div><h4>Статусы приглашений</h4><div id="invitationList"></div></section>
+</section>
+<section class="table-card admin-section admin-messages" id="admin-messages" data-workspace-panel aria-labelledby="messagesTitle" hidden><p class="admin-eyebrow">Связь с организаторами</p><h2 id="messagesTitle" tabindex="-1">Сообщения организаторам</h2><p class="muted admin-intro">Обращения, отправленные через форму связи на сайте.</p><div id="contactMessages">Загрузка…</div></section>
+<section class="admin-section" id="admin-reviews" data-workspace-panel aria-labelledby="reviewTitle" hidden>
+<p class="admin-eyebrow">Обратная связь</p><h2 id="reviewTitle" tabindex="-1">Отзывы</h2><p class="muted admin-intro">Новые отзывы появятся на сайте только после публикации.</p>
 <div class="review-stats"><div class="stat-card"><span>На проверке</span><strong id="reviewCountPending">—</strong></div><div class="stat-card"><span>Опубликовано</span><strong id="reviewCountPublished">—</strong></div><div class="stat-card"><span>Скрыто</span><strong id="reviewCountHidden">—</strong></div></div>
 <section class="table-card review-panel" aria-labelledby="moderationTitle"><div class="review-tools"><h3 id="moderationTitle">Модерация</h3><button class="secondary-btn" id="reviewRefresh" type="button">Обновить отзывы</button></div>
 <div class="review-tools review-filters"><label for="reviewEvent">Мероприятие <select id="reviewEvent"><option value="">Все мероприятия</option><option value="dabro-2026-12-03">Музыкальный вечер «ДаБро»</option><option value="project">О проекте</option></select></label><div class="review-statuses" id="reviewStatuses" aria-label="Статус отзыва">
 <button type="button" data-status="all" aria-pressed="true">Все</button><button type="button" data-status="pending" aria-pressed="false">На проверке</button><button type="button" data-status="published" aria-pressed="false">Опубликованные</button><button type="button" data-status="hidden" aria-pressed="false">Скрытые</button>
-</div></div><p id="reviewNotice" class="review-notice" role="status" aria-live="polite"></p><div id="reviewList"></div></section></section></section>
+</div></div><p id="reviewNotice" class="review-notice" role="status" aria-live="polite"></p><div id="reviewList"></div></section></section>
+</section>
   </main>
 
   <script src="js/config.js?v=10"></script>
   <script src="js/admin.js?v=archive-1"></script>
 <script src="js/admin-reviews.js?v=20261204-1"></script>
+<script src="js/admin-workspace.js?v=20261204-1"></script>
 </body>
 </html>

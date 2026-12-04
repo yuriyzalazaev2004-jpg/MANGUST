@@ -62,3 +62,22 @@
 .friend-grid .artist-description{margin-top:4px}
 @media(min-width:761px){.about-visual{background-size:100% 100%,100% 100%,auto 108%;background-position:center,center,right center}}
 @media(max-width:760px){.about-visual{background:linear-gradient(90deg,#18120e 0%,#18120edd 45%,#18120e32 100%),linear-gradient(0deg,#18120e 0%,transparent 42%),url('../images/redesign/kremlin-night.webp') right bottom/auto 100% no-repeat;background-color:#18120e}}
+/* Preserve the whole portrait; the panel fits the image, not the other way round. */
+.team-grid article{grid-template-columns:minmax(0,42%) minmax(0,1fr);align-content:start}
+.team-grid .team-photo{margin:0;align-self:stretch;display:grid;place-items:center;min-width:0;background:#211810}
+.team-grid .team-photo img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:transparent}
+.team-grid article>div{align-self:center;grid-template-rows:auto auto 1fr auto;gap:8px}
+@media(max-width:760px){
+.team-grid article{padding:10px;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.team-grid .team-photo{width:min(100%,240px);aspect-ratio:3/4;max-width:100%;margin-inline:auto;border-radius:12px;overflow:hidden}
+.team-grid .team-photo img{width:100%;height:100%;object-fit:contain;object-position:center}
+.team-grid article>div{padding:10px 3px 3px}.team-grid article span{margin-top:3px}
+}
+/* The in-page shortcut breathes without moving the neighboring links. */
+.gold-pulse{animation:dabro-breathe 3.8s ease-in-out infinite;transform-origin:center}
+@keyframes dabro-breathe{
+  0%,100%{transform:scale(1);box-shadow:inset 0 1px 0 #ffe2aa,0 0 0 #e7aa5812}
+  46%,54%{transform:scale(1.035);box-shadow:inset 0 1px 0 #ffe9bb,0 0 17px #e7aa5870,0 5px 13px #d8923151}
+}
+.gold-pulse:hover,.gold-pulse:focus-visible{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.gold-pulse{animation:none}}
