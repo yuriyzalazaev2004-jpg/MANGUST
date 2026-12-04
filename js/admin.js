@@ -378,15 +378,217 @@ async function deleteBooking(id,name){
  try{const current=await ensureSession();if(!current)throw Error('Сессия завершилась');await invitationRpc('admin_delete_booking',{p_booking_id:id},current.access_token);await loadBookings();await refreshInvitations();}
  catch(e){alert('Не удалось удалить бронь: '+e.message+' (выполните SQL-файл 06).');}
 }
-async function loadContactMessages(){
- const target=document.getElementById('contactMessages');if(!target)return;
- try{const current=await ensureSession();if(!current)return;
- const rows=await restGet('/rest/v1/organizer_messages?select=id,full_name,phone,message,created_at&order=created_at.desc&limit=200',current.access_token);
- target.replaceChildren();if(!rows.length){target.textContent='Сообщений пока нет.';return;}
- for(const item of rows){const div=document.createElement('div');div.className='message-entry';
- const title=document.createElement('strong');title.textContent=`${item.full_name} · ${item.phone} · ${formatDate(item.created_at)}`;
- const body=document.createElement('p');body.textContent=item.message;div.append(title,body);target.append(div);}
- }catch(e){target.textContent='Не удалось загрузить сообщения: '+e.message+' (выполните SQL-файл 06).';}
+const contactMessageState = {
+  rows: null,
+  filter: 'all',
+  enabled: false,
+  generation: 0,
+  pending: new Set(),
+  reloadQueued: false
+};
+const contactMessageFields = 'id,full_name,phone,message,created_at';
+const contactDashboardOpen = () => !dashboardView.classList.contains('hidden');
+
+function setContactMessageNotice(text, error = false) {
+  const notice = document.getElementById('contactMessageNotice');
+  if (!notice) return;
+  notice.textContent = text;
+  notice.dataset.error = String(error);
+}
+
+function contactMessageNode(tag, className = '', value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+
+function renderContactMessages(focusMessageId = null) {
+  const state = contactMessageState;
+  const target = document.getElementById('contactMessages');
+  if (!target || !contactDashboardOpen()) return;
+  const controls = document.getElementById('contactMessageFilters');
+  const filterButtons = [...(controls?.querySelectorAll('[data-message-filter]') || [])];
+  if (controls) controls.hidden = !state.enabled || state.rows === null;
+  let focusButton;
+  const rows = state.rows || [];
+  const answeredCount = rows.filter(row => row.answered_at !== null).length;
+  const counts = { all: rows.length, open: rows.length - answeredCount, answered: answeredCount };
+  for (const button of filterButtons) {
+    const filter = button.dataset.messageFilter;
+    button.setAttribute('aria-pressed', String(filter === state.filter));
+    button.querySelector('[data-message-count]').textContent = String(counts[filter]);
+  }
+
+  target.replaceChildren();
+  if (state.rows === null) return;
+  const visible = rows.filter(row => !state.enabled || state.filter === 'all' ||
+    (state.filter === 'answered') === (row.answered_at !== null));
+  if (visible.length === 0) {
+    const message = state.filter === 'open' ? 'Открытых сообщений пока нет.' :
+      state.filter === 'answered' ? 'Отвеченных сообщений пока нет.' : 'Сообщений пока нет.';
+    target.append(contactMessageNode('p', 'message-list-empty', message));
+  }
+  for (const item of visible) {
+    const answered = item.answered_at !== null;
+    const card = contactMessageNode('article', 'message-entry');
+    const header = contactMessageNode('div', 'message-entry-header');
+    header.append(contactMessageNode('strong', '', item.full_name || 'Отправитель'));
+    if (state.enabled) {
+      const badge = contactMessageNode('span', 'message-entry-badge', answered ? 'Ответили' : 'Открыто');
+      badge.dataset.answered = String(answered);
+      header.append(badge);
+    }
+    const meta = contactMessageNode('small', 'message-entry-meta');
+    // Keep an explicit phone action inside the organizer-only view; restrict to safe tel characters.
+    const phone = String(item.phone || '').trim();
+    if (phone) {
+      const dial = phone.replace(/[^\d+]/g, '');
+      const phoneLink = /^[+]?\d{7,18}$/.test(dial) ? contactMessageNode('a', '', phone) : contactMessageNode('span', '', phone);
+      if (phoneLink.tagName === 'A') phoneLink.href = 'tel:' + dial;
+      meta.append(phoneLink, ' · ');
+    }
+    meta.append(formatDate(item.created_at));
+    const message = contactMessageNode('p', 'message-entry-body', item.message || '');
+    card.append(header, meta, message);
+    if (state.enabled) {
+      const actions = contactMessageNode('div', 'message-entry-actions');
+      if (answered) actions.append(contactMessageNode('small', 'message-entry-meta', 'Отмечено: ' + formatDate(item.answered_at)));
+      const busy = state.pending.has(item.id);
+      const button = contactMessageNode('button', 'secondary-btn', busy ? 'Сохраняем…' :
+        answered ? 'Вернуть в открытые' : 'Отметить: ответили');
+      button.type = 'button';
+      button.disabled = busy;
+      button.dataset.messageActionId = String(item.id);
+      button.addEventListener('click', () => void setContactMessageAnswered(item.id, !answered));
+      if (item.id === focusMessageId && !busy) focusButton = button;
+      actions.append(button);
+      card.append(actions);
+    }
+    target.append(card);
+  }
+  if (focusMessageId !== null) (focusButton || filterButtons.find(button => button.dataset.messageFilter === state.filter))?.focus();
+}
+
+async function loadContactMessages() {
+  const state = contactMessageState;
+  const target = document.getElementById('contactMessages');
+  if (!target || !contactDashboardOpen()) return;
+  if (state.pending.size) { state.reloadQueued = true; return; }
+  const ticket = ++state.generation;
+  const relevant = () => ticket === state.generation && contactDashboardOpen();
+  const base = '/rest/v1/organizer_messages?';
+  const params = select => new URLSearchParams({select, order:'created_at.desc,id.desc', limit:'200'});
+  target.setAttribute('aria-busy', 'true');
+  setContactMessageNotice('Загружаем обращения…');
+  try {
+    const current = await ensureSession();
+    if (!current?.access_token) throw new Error('Missing session');
+    let rows;
+    let enabled = true;
+    try {
+      rows = await restGet(base + params(contactMessageFields + ',answered_at'), current.access_token);
+    } catch (error) {
+      // A deployment before the answered_at migration must still display existing messages.
+      if (!/answered_at/i.test(String(error.message)) ||
+          !/does not exist|not find|schema cache|не существует/i.test(String(error.message))) throw error;
+      enabled = false;
+      rows = await restGet(base + params(contactMessageFields), current.access_token);
+    }
+    if (!Array.isArray(rows) || (enabled && rows.some(row => !Object.hasOwn(row, 'answered_at')))) throw new Error('Invalid messages response');
+    if (!relevant()) return;
+    if (state.pending.size) { state.reloadQueued = true; return; }
+    state.enabled = enabled;
+    if (!enabled) state.filter = 'all';
+    state.rows = rows.map(row => ({...row, answered_at: row.answered_at ?? null}));
+    renderContactMessages();
+    setContactMessageNotice(enabled ?
+      rows.length === 200 ? 'Показано 200 последних обращений.' : '' :
+      'Обращения доступны. Для отметок и фильтров нужно обновить базу данных.');
+  } catch {
+    if (!relevant()) return;
+    if (state.rows === null) target.replaceChildren();
+    setContactMessageNotice('Не удалось загрузить обращения. Попробуйте обновить данные.', true);
+  } finally {
+    if (relevant()) target.setAttribute('aria-busy', 'false');
+  }
+}
+
+async function setContactMessageAnswered(id, answered) {
+  const state = contactMessageState;
+  const target = document.getElementById('contactMessages');
+  if (!contactDashboardOpen() || !state.enabled || state.pending.has(id)) return;
+  const row = state.rows?.find(item => item.id === id);
+  if (!row || (row.answered_at !== null) === answered) return;
+  if (target?.getAttribute('aria-busy') === 'true') {
+    // Drop an in-flight read so it cannot overwrite a confirmed mutation.
+    ++state.generation;
+    state.reloadQueued = true;
+    target.setAttribute('aria-busy', 'false');
+  }
+  const ticket = state.generation;
+  const relevant = () => ticket === state.generation && contactDashboardOpen();
+  const shouldFocus = target?.contains(document.activeElement);
+  state.pending.add(id);
+  renderContactMessages();
+  setContactMessageNotice('Сохраняем отметку…');
+  try {
+    const current = await ensureSession();
+    if (!current?.access_token) throw new Error('Missing session');
+    const query = new URLSearchParams({id:'eq.' + id, select:'id,answered_at'});
+    const response = await fetch(SUPABASE_URL + '/rest/v1/organizer_messages?' + query, {
+      method:'PATCH',
+      headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + current.access_token,
+        'Content-Type':'application/json', Prefer:'return=representation'},
+      body:JSON.stringify({answered_at: answered ? new Date().toISOString() : null})
+    });
+    const data = await response.json().catch(() => null);
+    const returned = Array.isArray(data) && data.length === 1 ? data[0] : null;
+    if (!response.ok || !returned || returned.id !== id ||
+        (answered ? typeof returned.answered_at !== 'string' || Number.isNaN(Date.parse(returned.answered_at)) :
+          returned.answered_at !== null)) throw new Error('Organizer message status not confirmed');
+    if (!relevant()) return;
+    state.rows = state.rows.map(item => item.id === id ? {...item, answered_at: returned.answered_at} : item);
+    setContactMessageNotice(answered ? 'Сообщение отмечено как отвеченное.' : 'Сообщение вернули в открытые.');
+  } catch {
+    if (relevant()) setContactMessageNotice('Не удалось подтвердить отметку. Обновите список и попробуйте снова.', true);
+  } finally {
+    if (relevant()) {
+      state.pending.delete(id);
+      // Do not steal focus if the organizer has since opened another view.
+      const messagesPanel = document.getElementById('admin-messages');
+      renderContactMessages(shouldFocus && !messagesPanel?.hidden &&
+        (document.activeElement === document.body || target?.contains(document.activeElement)) ? id : null);
+      if (!state.pending.size && state.reloadQueued) {
+        state.reloadQueued = false;
+        void loadContactMessages();
+      }
+    }
+  }
+}
+
+document.getElementById('contactMessageFilters')?.addEventListener('click', event => {
+  const filter = event.target.closest('button[data-message-filter]')?.dataset.messageFilter;
+  if (!['all','open','answered'].includes(filter) || !contactMessageState.enabled) return;
+  contactMessageState.filter = filter;
+  renderContactMessages();
+});
+if (dashboardView && document.getElementById('contactMessages')) {
+  new MutationObserver(() => {
+    if (contactDashboardOpen()) return;
+    const state = contactMessageState;
+    ++state.generation;
+    state.rows = null;
+    state.filter = 'all';
+    state.enabled = state.reloadQueued = false;
+    state.pending.clear();
+    const target = document.getElementById('contactMessages');
+    target.textContent = 'Загрузка…';
+    target.setAttribute('aria-busy', 'true');
+    const filters = document.getElementById('contactMessageFilters');
+    if (filters) filters.hidden = true;
+    setContactMessageNotice('');
+  }).observe(dashboardView, {attributes:true, attributeFilter:['class']});
 }
 function exportPdf(){
  if(!allRows.length){alert('Нет бронирований для PDF.');return;}

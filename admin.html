@@ -10,7 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css?v=vip-map-2">
 <link rel="stylesheet" href="css/admin-redesign.css?v=20261204-1">
-<link rel="stylesheet" href="css/admin-workspace.css?v=20261204-1">
+<link rel="stylesheet" href="css/admin-workspace.css?v=20261204-2">
+<link rel="stylesheet" href="css/admin-analytics.css?v=20261204-1">
 </head>
 <body>
   <main class="admin-shell">
@@ -60,7 +61,14 @@
           <a class="table-card workspace-tile" href="#admin-messages"><strong>Сообщения</strong><span>Обращения через форму связи на сайте.</span><span class="workspace-tile-result">Открыть обращения</span><span class="workspace-tile-arrow" aria-hidden="true">↗</span></a>
           <a class="table-card workspace-tile" href="#admin-reviews"><strong>Отзывы</strong><span>Проверка, публикация и скрытие.</span><span class="workspace-tile-result">Перейти к модерации</span><span class="workspace-tile-arrow" aria-hidden="true">↗</span></a>
         </div>
-      </section>
+      <div class="workspace-analytics table-card" aria-labelledby="analyticsTitle">
+<h3 id="analyticsTitle">Посещения сайта</h3>
+<p class="analytics-note">Примерно один визит от одного браузера в день. Считаем главную и архив вместе, без имён и IP-адресов. Дни по Москве.</p>
+<p class="analytics-today"><strong id="siteVisitToday">—</strong> сегодня</p>
+<ul class="analytics-days" id="siteVisitList" aria-label="Посещения за последние семь дней"></ul>
+<p id="siteVisitStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
 <section class="admin-section admin-archive" id="admin-archive" data-workspace-panel aria-labelledby="archiveTitle" hidden>
       <p class="admin-eyebrow">История проекта</p>
       <div class="workspace-section-heading"><h2 id="archiveTitle" tabindex="-1">Прошедшие мероприятия</h2><div class="workspace-exports" aria-label="Экспорт бронирований"><button class="secondary-btn" id="pdfButton" type="button">Скачать PDF</button><button class="secondary-btn" id="exportButton" type="button">Скачать CSV</button></div></div>
@@ -113,7 +121,18 @@
       </section>
       <section class="table-card invitation-admin"><h3>Персональные приглашения</h3><p class="muted">Архив ранее отправленных приглашений.</p><p id="inviteMessage" role="status"></p><div id="inviteLinkBox" class="hidden"><label>Персональная ссылка<input id="inviteLink" readonly></label><button id="inviteCopy" class="secondary-btn" type="button">Копировать ссылку</button></div><h4>Статусы приглашений</h4><div id="invitationList"></div></section>
 </section>
-<section class="table-card admin-section admin-messages" id="admin-messages" data-workspace-panel aria-labelledby="messagesTitle" hidden><p class="admin-eyebrow">Связь с организаторами</p><h2 id="messagesTitle" tabindex="-1">Сообщения организаторам</h2><p class="muted admin-intro">Обращения, отправленные через форму связи на сайте.</p><div id="contactMessages">Загрузка…</div></section>
+<section class="table-card admin-section admin-messages" id="admin-messages" data-workspace-panel aria-labelledby="messagesTitle" hidden>
+  <p class="admin-eyebrow">Связь с организаторами</p>
+  <h2 id="messagesTitle" tabindex="-1">Сообщения организаторам</h2>
+  <p class="muted admin-intro">Обращения, отправленные через форму связи на сайте.</p>
+  <div class="message-filters" id="contactMessageFilters" role="group" aria-label="Статус сообщения" hidden>
+    <button class="secondary-btn" type="button" data-message-filter="all" aria-pressed="true">Все <span aria-hidden="true" data-message-count="all"></span></button>
+    <button class="secondary-btn" type="button" data-message-filter="open" aria-pressed="false">Открытые <span aria-hidden="true" data-message-count="open"></span></button>
+    <button class="secondary-btn" type="button" data-message-filter="answered" aria-pressed="false">Ответили <span aria-hidden="true" data-message-count="answered"></span></button>
+  </div>
+  <p class="muted message-list-notice" id="contactMessageNotice" role="status" aria-live="polite"></p>
+  <div id="contactMessages" aria-busy="true">Загрузка…</div>
+</section>
 <section class="admin-section" id="admin-reviews" data-workspace-panel aria-labelledby="reviewTitle" hidden>
 <p class="admin-eyebrow">Обратная связь</p><h2 id="reviewTitle" tabindex="-1">Отзывы</h2><p class="muted admin-intro">Новые отзывы появятся на сайте только после публикации.</p>
 <div class="review-stats"><div class="stat-card"><span>На проверке</span><strong id="reviewCountPending">—</strong></div><div class="stat-card"><span>Опубликовано</span><strong id="reviewCountPublished">—</strong></div><div class="stat-card"><span>Скрыто</span><strong id="reviewCountHidden">—</strong></div></div>
@@ -125,8 +144,9 @@
   </main>
 
   <script src="js/config.js?v=10"></script>
-  <script src="js/admin.js?v=archive-1"></script>
+  <script src="js/admin.js?v=20261204-2"></script>
 <script src="js/admin-reviews.js?v=20261204-1"></script>
 <script src="js/admin-workspace.js?v=20261204-1"></script>
+<script src="js/admin-analytics.js?v=20261204-1"></script>
 </body>
 </html>

@@ -67,3 +67,22 @@ body{background:var(--workspace-paper)!important;color:var(--workspace-ink)!impo
   #admin-reviews .review-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   #admin-reviews .review-stats .stat-card span{overflow-wrap:anywhere}
 }
+
+/* Organizer message status: text and controls remain inside the authenticated dashboard. */
+#contactMessageFilters[hidden]{display:none!important}
+.message-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.message-filters button,.message-entry-actions button{min-height:44px}
+.message-filters button[aria-pressed=true]{background:#e8d4b8!important;color:#4f321a!important;border-color:#a77646!important;box-shadow:inset 0 -2px #b88d61}
+.message-filters [data-message-count]{display:inline-block;margin-left:4px;padding:0 6px;min-width:22px;border-radius:20px;background:#f2e7d8;color:#65472b;font-variant-numeric:tabular-nums}
+.message-list-notice:empty{display:none}
+.message-list-notice{margin:8px 0;color:#685544!important;font-size:13px}
+.message-list-notice[data-error=true]{color:#8f403b!important}
+.message-list-empty{margin:10px 0;padding:12px;background:#f4eadc;border:1px solid #e6dbcd;border-radius:5px;color:#5a432f}
+.message-entry-header,.message-entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.message-entry-header strong,.message-entry-meta,.message-entry-body{overflow-wrap:anywhere}
+.message-entry-badge{display:inline-block;border:1px solid #d6bc9d;border-radius:20px;padding:3px 8px;background:#f0e2d0;color:#63431f;font-size:11px;font-weight:700}
+.message-entry-badge[data-answered=true]{background:#e5eee4;border-color:#bfcebe;color:#34513b}
+.message-entry-meta{display:block;color:#6b5b4a;font-size:12px;margin:4px 0}
+.message-entry-meta a{color:#754923;text-underline-offset:2px}
+.message-entry-actions{margin-top:8px}
+.message-entry-actions button:disabled{opacity:.6;cursor:progress}
