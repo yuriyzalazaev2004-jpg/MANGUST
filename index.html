@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
+<!doctype html>
+<html lang="ru"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ДаБро — благотворительный проект</title>
@@ -19,288 +18,89 @@
   <meta property="og:image:alt" content="Золотой логотип ДаБро">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dabrovmeste.ru/images/dabro-preview.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=dabro-hall-scroll-20261128">
-<style id="media-visual-repair">
-/* Media card repair: 23 Nov — unified visual system */
-.media-section .media-team-card,
-.media-section .smooth-media-combined {color:#f6f1e9!important;}
-.media-section .media-team-card h3,
-.media-section .media-team-card strong {color:#fff6e9!important;}
-.media-section .media-team-card span,
-.media-section .media-team-card .smooth-media-description {color:#e9e1d7!important;}
-.media-section .media-team-card .media-team-kicker {color:#f1c36a!important;}
-.media-section .media-team-brand {display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;}
-.media-section .media-logo-panel {
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:210px!important;min-width:210px!important;height:85px!important;
- padding:12px 18px!important;box-sizing:border-box!important;
- border-radius:14px!important;background:#f7f4ed!important;
- box-shadow:0 4px 18px rgba(0,0,0,.16)!important;
-}
-.media-section .media-logo-panel img {
- display:block!important;width:100%!important;max-width:175px!important;
- height:61px!important;max-height:61px!important;object-fit:contain!important;
-}
-.media-section .smooth-media-combined {display:block!important;padding:28px!important;}
-.media-section .smooth-media-combined .smooth-media-heading {display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:wrap!important;margin-bottom:18px!important;}
-.media-section .smooth-media-combined .smooth-media-heading h3 {margin:0!important;color:#fff6e9!important;}
-.media-section .smooth-media-combined .smooth-media-description {font-size:15px!important;line-height:1.65!important;margin:0 0 24px!important;opacity:1!important;}
-.media-section .smooth-media-combined .smooth-media-representatives {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;}
-.media-section .smooth-media-combined .smooth-representative {
- display:flex!important;flex-direction:row!important;align-items:center!important;
- gap:18px!important;padding:16px!important;min-width:0!important;
- background:rgba(255,255,255,.055)!important;
- border:1px solid rgba(233,199,127,.22)!important;border-radius:18px!important;
-}
-.media-section .smooth-media-combined .smooth-representative .media-team-photo {
- width:150px!important;min-width:150px!important;max-width:150px!important;
- height:150px!important;flex:0 0 150px!important;border-radius:50%!important;
- overflow:hidden!important;border:2px solid rgba(233,199,127,.7)!important;
-}
-.media-section .smooth-media-combined .smooth-representative .media-team-photo img {width:100%!important;height:100%!important;object-fit:cover!important;}
-.media-section .smooth-media-combined .smooth-representative-details {display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;}
-.media-section .smooth-media-combined .smooth-representative-details strong {display:block!important;font-size:18px!important;line-height:1.3!important;}
-.media-section .smooth-media-combined .smooth-representative-details span {display:block!important;font-size:14px!important;line-height:1.4!important;}
-.media-section .smooth-media-combined .media-team-photo--placeholder {background:#222c3c!important;}
-.media-section .smooth-media-combined .media-team-photo--placeholder span {color:#e9c77f!important;}
-@media(max-width:900px){.media-section .smooth-media-combined .smooth-media-representatives {grid-template-columns:1fr!important;}}
-@media(max-width:600px){
- .media-section .smooth-media-combined{padding:20px!important;}
- .media-section .smooth-media-combined .smooth-media-heading{flex-direction:column!important;text-align:center!important;}
- .media-section .smooth-media-combined .smooth-representative{flex-direction:column!important;text-align:center!important;}
- .media-section .smooth-media-combined .smooth-representative-details{align-items:center!important;}
- .media-section .media-logo-panel{width:190px!important;min-width:190px!important;}
-}
-
-/* TV logo above the portrait, without changing the other media cards */
-.media-section .media-tv-card {display:flex!important;align-items:center!important;gap:28px!important;}
-.media-section .media-tv-card .media-tv-visual {display:flex!important;flex:0 0 210px!important;flex-direction:column!important;align-items:center!important;gap:18px!important;min-width:0!important;}
-.media-section .media-tv-card .media-tv-visual .media-logo-panel {width:210px!important;min-width:0!important;}
-.media-section .media-tv-card .media-tv-visual .media-team-photo {flex:none!important;margin:0!important;}
-.media-section .media-tv-card .media-team-info {min-width:0!important;flex:1!important;}
-@media(max-width:600px){
-.media-section .media-tv-card {flex-direction:column!important;align-items:center!important;text-align:center!important;}
-.media-section .media-tv-card .media-tv-visual {flex:0 0 auto!important;width:100%!important;}
-.media-section .media-tv-card .media-team-info {width:100%!important;}
-}
-</style>
-<style id="team-profile-style">
-#team .team-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;gap:16px;width:100%;max-width:820px;min-width:0;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:#b78a45 transparent;padding:4px 0 16px;box-sizing:border-box;}
-#team .team-track .team-profile{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;align-content:start;gap:32px;width:100%;min-width:0;max-width:none;margin:0;padding:24px;box-sizing:border-box;border:1px solid rgba(183,138,69,.28);border-radius:20px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.06);scroll-snap-align:start;}
-#team .team-track .team-portrait{display:block;width:240px;max-width:100%;height:auto;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:14px;margin:0;align-self:start;}
-#team .team-track .team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
-#team .team-details{display:grid;grid-template-rows:auto auto auto auto;align-content:start;align-items:start;min-width:0;text-align:left;overflow-wrap:break-word;}
-#team .team-details h3{font-family:var(--font-heading);font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 0 10px;color:var(--text);}
-#team .team-details .team-roles{font-size:15px;font-weight:700;color:#a47731;line-height:1.5;margin:0 0 18px;}
-#team .team-details .team-event{font-size:16px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 10px;}
-#team .team-details .team-bio{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
-#team .team-controls{display:flex;justify-content:flex-end;gap:10px;max-width:820px;margin:0 auto 12px;}
-#team .team-controls button{width:44px;height:44px;border:1px solid rgba(183,138,69,.55);border-radius:50%;background:var(--surface);color:var(--text);font-size:22px;cursor:pointer;}
-#team .team-controls button:disabled{opacity:.35;cursor:default;}
-#team .team-controls button:focus-visible,#team .team-track:focus-visible{outline:2px solid #b78a45;outline-offset:2px;}
-@media(max-width:600px){
-#team .team-track,#team .team-controls{max-width:400px;}
-#team .team-track .team-profile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:20px;padding:18px;}
-#team .team-track .team-portrait{width:min(100%,240px);margin:0 auto;}
-#team .team-details{text-align:center;width:100%;}
-#team .team-details .team-roles{font-size:13px;}
-#team .team-details .team-bio{font-size:14px;}
-}
-</style>
-
-<style id="permanent-partners-style">
-#creative-partners .creative-partners-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:4px 0 16px}
-#creative-partners .creative-partner{min-width:0;border:1px solid rgba(183,138,69,.38);border-radius:18px;overflow:hidden;background:var(--surface,#fffaf1);box-shadow:0 10px 24px rgba(80,48,20,.08);text-align:left}
-#creative-partners .creative-portrait{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;background:#33271e;color:#e8b66f;font-size:32px}
-#creative-partners .creative-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-#creative-partners .creative-info{padding:18px;min-height:100px;box-sizing:border-box}
-#creative-partners .creative-role{display:block;margin:0 0 7px;color:var(--muted,#715a43);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-#creative-partners .creative-info h3{margin:0 0 6px;font-size:clamp(17px,2vw,24px);line-height:1.2;color:var(--text,#38281c)}
-#creative-partners .creative-info p{margin:0;color:var(--muted,#715a43);font-size:13px;line-height:1.4}
-#creative-partners .creative-hint{display:none}
-@media(max-width:760px){#creative-partners .creative-partners-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,260px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:14px;scrollbar-color:#b78a45 transparent}#creative-partners .creative-partner{scroll-snap-align:start}#creative-partners .creative-hint{display:block;color:var(--muted,#715a43);font-size:13px;margin:0 auto 8px;max-width:1100px}}
-</style>
-<style id="dabro-adaptive-hero">
-#top .hero{position:relative!important;isolation:isolate;overflow:hidden;background:#160e08!important;min-height:0!important;padding:0!important;display:block!important}
-#top .hero .hero-media{position:absolute!important;inset:0!important;z-index:-2!important;background:radial-gradient(ellipse at 77% 45%,#754218 0%,#28170c 40%,#110b08 82%)!important}
-#top .hero .hero-media picture,#top .hero .hero-media img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important;filter:none!important}
-#top .hero .hero-overlay{position:absolute!important;inset:0!important;z-index:-1!important;background:linear-gradient(90deg,#140c08a8 0%,#140c0855 42%,transparent 72%)!important;opacity:1!important;mix-blend-mode:normal!important}
-#top .hero .hero-inner{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center!important;gap:clamp(24px,5vw,80px);width:min(100%,1320px)!important;margin:0 auto!important;min-height:580px!important;padding:64px clamp(24px,5vw,72px)!important;box-sizing:border-box}
-#top .hero .hero-content{width:100%!important;max-width:none!important;padding:0!important;grid-column:1;grid-row:1}
-#top .hero .hero-brand{grid-column:2;grid-row:1;display:block;width:100%;max-width:620px;height:auto;object-fit:contain;justify-self:center;filter:drop-shadow(0 8px 24px #0005)}
-#top .hero .hero-title{color:#fff3dc!important;text-shadow:0 2px 12px #0006!important;font-size:clamp(38px,4.7vw,72px)!important;line-height:1.04!important;letter-spacing:-.035em!important}
-#top .hero .hero-desc,#top .hero .donation-caption{color:#f5e4ce!important;text-shadow:none!important}
-#top .hero .hero-subtitle{color:#f5d69b!important;background:#24170ed9!important;border:1px solid #b68b50!important;border-radius:8px!important;padding:9px 13px!important;display:inline-flex!important;width:fit-content!important;letter-spacing:.04em!important;font-size:clamp(11px,1.3vw,15px)!important}
-#top .hero .hero-actions .btn-primary{background:#fffaf1!important;color:#553b27!important;border:1px solid #e0cba9!important}
-#top .hero .hero-actions .btn-donate-hero{background:linear-gradient(110deg,#8c521e,#c89348 55%,#945a23)!important;color:#fffaf1!important;border:1px solid #d5ab70!important}
-@media(max-width:760px){
-#top .hero .hero-media{background:radial-gradient(ellipse at 50% 20%,#754218,#28170c 42%,#110b08 90%)!important}
-#top .hero .hero-overlay{background:linear-gradient(180deg,transparent 0%,transparent 24%,#140c0866 50%,#140c0833 100%)!important}
-#top .hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0!important;padding:76px 20px 38px!important}
-#top .hero .hero-brand{grid-column:1;grid-row:1;width:min(62%,240px);max-height:none!important;height:auto!important;margin:0 auto 6px;object-fit:contain!important;align-self:start}
-#top .hero .hero-content{grid-column:1;grid-row:2;padding:0!important;text-align:center}
-#top .hero .hero-subtitle{margin-left:auto!important;margin-right:auto!important}
-#top .hero .hero-desc{margin-left:auto!important;margin-right:auto!important}
-#top .hero .hero-title{font-size:clamp(34px,8.5vw,52px)!important}
-#top .hero .hero-desc{font-size:16px!important;line-height:1.6!important}
-#top .hero .hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
-}
-</style>
-<style id="hero-final-polish">#top .hero .hero-gold-title{color:#f3cc89}#top .hero .hero-media,#top .hero .hero-media picture,#top .hero .hero-media img{filter:none!important;backdrop-filter:none!important}#top .hero .hero-overlay{backdrop-filter:none!important;filter:none!important}#top .hero .hero-media{background-image:url("images/hero-waves.svg")!important;background-size:cover!important;background-position:center!important}</style>
+  <link rel="stylesheet" href="css/public-redesign.css?v=20261204-1">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="logo" href="#top">ДаБро</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">О проекте</a></li>
-        <li><a href="archive.html">Прошедшие мероприятия</a></li>
-        <li><a class="nav-donate" href="https://pay.cloudtips.ru/p/3cb3d9eb" target="_blank" rel="noopener noreferrer">Поддержать проект</a></li>
-        <li><a class="nav-telegram-link" href="https://t.me/dabrovmeste" target="_blank" rel="noopener noreferrer"><svg class="telegram-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.5 6c.4-.4-.1-.6-.6-.3L6 13.2l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.3 2.7c1.2-.5 2.1.3 1.6 1.9Z"/></svg><span>Мы в Telegram</span></a></li>
-        <li><button class="nav-contact-link" id="openContact" type="button">Связь с организаторами</button></li>
-        <li><a href="admin.html">Организаторам</a></li>
-      </ul>
-      <button class="nav-burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="navLinks" aria-expanded="false">☰</button>
-    </div>
-  </nav>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-media" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="images/hero-mobile.jpg?v=20"><img src="images/hero-desktop.jpg?v=20" alt="" onerror="this.closest(\'picture\').style.display=\'none\'"></picture></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-inner">
-        <img class="hero-brand" src="images/dabro-logo.png?v=20" alt="ДаБро">
-        <div class="hero-content">
-          <p class="hero-subtitle">Благотворительный проект</p>
-          <h1 class="hero-title">ДаБро.<br><span class="hero-gold-title">Вместе ради добрых дел</span></h1>
-          <p class="hero-desc">Объединяем людей, культуру и благотворительность. Создаём события, которые помогают тем, кто нуждается в поддержке.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#about">О проекте</a>
-            <a class="btn-donate-hero dabro-support-glow" href="https://pay.cloudtips.ru/p/3cb3d9eb" target="_blank" rel="noopener noreferrer">Поддержать проект</a>
-          </div>
-          <p class="donation-caption">Добрые дела начинаются с каждого из нас.</p>
-        </div>
-      </div>
-      
-    </section>
-
-    <section class="intro-section" id="about"><div class="intro-grid"><div><p class="eyebrow">О проекте</p><h2>ДаБро объединяет</h2><p class="address">«ДаБро» — благотворительная инициатива, объединяющая волонтёров, артистов, предпринимателей и неравнодушных людей. Мы организуем благотворительные и культурные мероприятия, поддерживаем гуманитарные инициативы и привлекаем внимание к тем, кому необходима помощь.</p><p class="address">Мы открыты к сотрудничеству с фондами, общественными организациями, творческими коллективами, бизнесом и всеми, кто разделяет наши ценности.</p><button class="btn-primary" type="button" onclick="document.getElementById('openContact').click()">Предложить сотрудничество</button></div></div></section><section class="artists-section" id="projects"><div class="section-head left-head"><h2 class="section-title">Прошедшие мероприятия</h2><p class="section-subtitle">История наших добрых дел</p></div><div style="max-width:1100px;margin:0 auto;padding:24px;border:1px solid #b89452;border-radius:20px"><p class="eyebrow">Завершён</p><h3>Благотворительный музыкальный вечер «ДаБро»</h3><p>Концерт и награждение волонтёров, приуроченные к Международному дню волонтёра.</p><a class="btn-primary" href="archive.html">Подробнее о мероприятии</a></div></section>
-
-    
-
-    
-
-
-    
-
-    
-
-    
-
-    
-
-    <section class="artists-section" id="creative-partners" aria-labelledby="creative-partners-title">
-<div class="section-head left-head"><h2 class="section-title" id="creative-partners-title">Друзья проекта</h2><p class="section-subtitle">Люди, которые разделяют наши ценности, поддерживают благотворительные инициативы и вместе с нами помогают делать мир добрее.</p></div>
-<p class="creative-hint">Листайте, чтобы увидеть всех друзей →</p>
-<div class="creative-partners-grid" tabindex="0" aria-label="Друзья проекта">
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">АК</span><img src="images/guests/anton-karpov.jpg" alt="Антон Карпов" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Гость</span><h3>Антон Карпов</h3><p>Военный корреспондент<br>Писатель<br>Член Союза писателей России</p></div></article>
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">Ж</span><img src="images/artists/gruppa-zharikov.jpg" alt="Жариков" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Артист</span><h3>Жариков</h3><p><span class="artist-genre">Поп/рок группа</span><span class="artist-description">Живое звучание и энергия музыки, объединяющая людей.</span></p></div></article>
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">РМ</span><img src="images/guests/roman-mekh.jpg" alt="Роман Мех" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Гость</span><h3>Роман Мех</h3><p>Военный корреспондент<br>Фотограф<br>Публицист</p></div></article>
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">СЛ</span><img src="images/artists/svetlana-larionova.jpg" alt="Светлана Ларионова" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Артист</span><h3>Светлана Ларионова</h3><p>Певица, композитор, автор песен, победительница вокального шоу «Царица»</p></div></article>
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">АШ</span><img src="images/artists/ayya-shilova.jpg" alt="Айя Шилова" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Артист</span><h3>Айя Шилова</h3><p>Певица, актриса, автор песен, пресс-секретарь «Национальной студии патриотического кино».</p></div></article>
-<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">УК</span><img src="images/artists/ulyana-karakoz.jpg" alt="Ульяна Каракоз" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><span class="creative-role">Артист</span><h3>Ульяна Каракоз</h3><p>Певица, композитор, вокальный продюсер</p></div></article>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-head"><div class="wrap nav-row">
+<a class="wordmark" href="#main" aria-label="ДаБро, главная">ДаБро<span>✦</span></a>
+<button class="nav-toggle ghost" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+<nav id="menu" aria-label="Основное меню"><a href="#about">О проекте</a><a href="archive.html">Мероприятия</a><a href="#partners">Партнёры</a><a href="#team">Команда</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="head-cta outline" href="#donation"><span aria-hidden="true">♡</span> Поддержать</a>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy"><p class="kicker"><i></i> Благотворительный проект</p>
+<h1>Вместе ради<br><em>добрых дел.</em></h1>
+<p class="hero-lead">Объединяем людей, культуру и благотворительность. Создаём события, которые помогают тем, кто нуждается в поддержке.</p>
+<div class="action-row"><a class="button primary" href="#donation"><span aria-hidden="true">♡</span> Поддержать проект</a><a class="button outline" href="#about">О проекте <span aria-hidden="true">↓</span></a></div>
+</div>
+<div class="hero-visual" aria-label="ДаБро"><span class="orbit o1"></span><span class="orbit o2"></span><img src="images/redesign/site/dabro-logo.webp" alt="ДаБро"></div>
+<div class="hero-note"><span>ДаБро / Добрые дела начинаются с каждого из нас</span><a href="#about" aria-label="Далее: о проекте">↓</a></div>
+</div>
+</section>
+<section class="light about" id="about">
+<div class="wrap about-grid">
+<div class="about-copy">
+<p class="kicker"><i></i> 01 / О проекте</p>
+<h2>ДаБро<br><em>объединяет.</em></h2>
+<p>«ДаБро» объединяет волонтёров, артистов, предпринимателей и неравнодушных людей. Мы организуем благотворительные и культурные мероприятия, поддерживаем гуманитарные инициативы и привлекаем внимание к тем, кому нужна помощь.</p>
+<p>Мы открыты к сотрудничеству с фондами, общественными организациями, творческими коллективами, бизнесом и всеми, кто разделяет наши ценности.</p>
+<button type="button" class="button ink" data-dialog="contact">Предложить сотрудничество <span aria-hidden="true">↗</span></button>
+</div>
+<figure class="about-visual"><img src="images/redesign/about.webp" alt="Женщина обнимает ребёнка"><figcaption>ДаБро <b></b> Забота начинается с простого</figcaption></figure>
+</div>
+<div class="wrap ethos"><span><small>01</small> Люди и волонтёрство</span><span><small>02</small> Музыка и культура</span><span><small>03</small> Благотворительные инициативы</span></div>
+</section>
+<section class="dark archive section" id="projects"><div class="wrap">
+<p class="kicker"><i></i> 02 / Архив проекта</p>
+<div class="section-top"><div><h2>Прошедшие<br class="mobile-break"> мероприятия</h2><p>История наших добрых дел</p></div><a class="button outline archive-link" href="archive.html">Открыть архив <span aria-hidden="true">↗</span></a></div>
+<article class="event-card"><div class="event-img"><img src="images/redesign/concert.webp" alt="Художественная иллюстрация концертного зала"><span>Иллюстрация</span></div><div class="event-copy"><div class="event-meta"><span>Завершено</span><span>3 декабря 2026 · Москва</span></div><h3>Благотворительный музыкальный вечер «ДаБро»</h3><p>Концерт и награждение волонтёров, приуроченные к Международному дню волонтёра.</p><a class="text-btn" href="archive.html">Смотреть программу и участников <span aria-hidden="true">↗</span></a></div></article>
 </div></section>
-    <section class="artists-section" id="team" aria-labelledby="team-title">
-      <div class="section-head left-head"><h2 class="section-title" id="team-title">Команда проекта</h2></div>
-      <div class="team-controls"><button type="button" id="teamPrev" aria-label="Предыдущий участник" aria-controls="teamTrack">←</button><button type="button" id="teamNext" aria-label="Следующий участник" aria-controls="teamTrack">→</button></div>
-      <div class="team-track" id="teamTrack" tabindex="0" aria-label="Команда проекта, горизонтальная прокрутка">
-      <article class="team-profile">
-        <div class="guest-photo team-portrait"><img src="images/team/maxim-miller.jpg" alt="Максим Миллер" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ММ</span></div>
-        <div class="team-details">
-          <h3>Максим Миллер</h3>
-          <p class="team-roles">Организатор · Продюсер · Волонтёр</p>
-          <p class="team-event">Благотворительный музыкальный вечер «ДаБро»</p>
-          <p class="team-bio">Участник команды проекта, объединяющего артистов, волонтёров и общественных деятелей ради благотворительных инициатив и оказания гуманитарной помощи.</p>
-        </div>
-      </article>
-      <article class="team-profile">
-        <div class="guest-photo team-portrait"><img src="images/team/yuriy-zalazaev.jpg" alt="Залазаев Юрий" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ЗЮ</span></div>
-        <div class="team-details">
-          <h3>Залазаев Юрий</h3>
-          <p class="team-roles">Арт-директор и веб-разработчик</p>
-          <p class="team-event">Благотворительный музыкальный вечер «ДаБро»</p>
-          <p class="team-bio">Отвечает за визуальную концепцию, фирменный стиль, цифровую инфраструктуру и техническое сопровождение проекта „ДаБро“.</p>
-        </div>
-      </article>
-      </div>
-    </section>
-
-    
-
-    <section class="donation-section" id="donation">
-      <div class="donation-card">
-        <div><p>Будем благодарны за поддержку благотворительных инициатив проекта.</p></div>
-        <a class="donation-button dabro-support-glow" href="https://pay.cloudtips.ru/p/3cb3d9eb" target="_blank" rel="noopener noreferrer">Поддержать проект</a>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal-overlay" id="modalContact" aria-hidden="true"><div class="modal modal-register" role="dialog" aria-modal="true" aria-labelledby="contactTitle"><button class="modal-close" id="closeContact" type="button" aria-label="Закрыть">&times;</button><div class="modal-header"><h2 id="contactTitle">Связь с организаторами</h2><p>Оставьте сообщение, и организаторы увидят его в админ-панели.</p></div><form id="contactForm"><div class="form-group"><label for="contactName">ФИО *</label><input id="contactName" required maxlength="150" autocomplete="name"></div><div class="form-group"><label for="contactPhone">Номер телефона *</label><input id="contactPhone" required maxlength="30" type="tel" autocomplete="tel"></div><div class="form-group"><label for="contactMessage">Сообщение *</label><textarea id="contactMessage" required maxlength="2000" rows="4"></textarea></div><button class="btn-submit" type="submit">Отправить</button><p id="contactStatus" role="status"></p></form></div></div>
-    <footer class="footer"><div class="footer-minimal"><div><strong>ДаБро</strong><span>Благотворительный проект</span></div><span class="footer-links"><button type="button" id="footerPartnerContact" class="footer-partner-link">Хотите стать партнёром? Свяжитесь с организаторами</button><a class="footer-telegram-link" href="https://t.me/dabrovmeste" target="_blank" rel="noopener noreferrer"><svg class="telegram-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.5 6c.4-.4-.1-.6-.6-.3L6 13.2l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.3 2.7c1.2-.5 2.1.3 1.6 1.9Z"/></svg><span>Мы в Telegram · @dabrovmeste</span></a><a class="footer-admin-login" href="admin.html">Вход</a></span></div></footer>
-  <script>
-    (function () {
-      const track = document.getElementById('guestsCarousel');
-      const prev = document.getElementById('guestsPrev');
-      const next = document.getElementById('guestsNext');
-      if (!track || !prev || !next) return;
-      const step = () => {
-        const card = track.querySelector('.guest-card');
-        return card ? card.getBoundingClientRect().width + 16 : 260;
-      };
-      const update = () => {
-        prev.disabled = track.scrollLeft <= 2;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      };
-      prev.addEventListener('click', () => track.scrollBy({left: -step(), behavior: 'smooth'}));
-      next.addEventListener('click', () => track.scrollBy({left: step(), behavior: 'smooth'}));
-      track.addEventListener('scroll', update, {passive:true});
-      window.addEventListener('resize', update);
-      update();
-    })();
-  </script>
-  <script src="js/config.js?v=17"></script><script src="js/project-app.js?v=1"></script>
-<script>
-(function(){
-const track=document.getElementById('teamTrack'),prev=document.getElementById('teamPrev'),next=document.getElementById('teamNext');
-if(!track||!prev||!next)return;
-const step=()=>track.querySelector('.team-profile').getBoundingClientRect().width+16;
-const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;};
-const move=dir=>track.scrollBy({left:dir*step(),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
-})();
-</script>
-<script id="team-align-rows">
-(function(){
- const track=document.getElementById('teamTrack');if(!track)return;
- const cards=[...track.querySelectorAll('.team-profile')];
- const selectors=['h3','.team-roles','.team-event','.team-bio'];
- let lastWidth=0;
- function align(){
-  const groups=selectors.map(sel=>cards.map(c=>c.querySelector('.team-details '+sel)).filter(Boolean));
-  groups.flat().forEach(el=>el.style.minHeight='0px');
-  groups.forEach(group=>{const height=Math.max(...group.map(el=>el.getBoundingClientRect().height));group.forEach(el=>el.style.minHeight=Math.ceil(height)+'px');});
- }
- function resize(){if(track.clientWidth!==lastWidth){lastWidth=track.clientWidth;align();}}
- window.addEventListener('resize',resize);
- if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(track);
- if(document.fonts)document.fonts.ready.then(align);
- align();
-})();
-</script>
-</body>
-</html>
+<section class="light friends section" id="creative-partners"><div class="wrap" id="partners">
+<p class="kicker"><i></i> 03 / Люди рядом</p>
+<div class="section-top"><div><h2>Друзья проекта</h2><p>Артисты и гости, которые разделяют наши ценности и поддерживают благотворительные инициативы.</p></div><span class="section-counter">6 друзей проекта</span></div>
+<div class="friend-grid">
+<article><img src="images/redesign/archive/guests/anton-karpov.webp" alt="Антон Карпов"><div><small>Гость</small><h3>Антон Карпов</h3><p>Военный корреспондент, писатель, член Союза писателей России</p></div></article>
+<article><img src="images/redesign/archive/artists/gruppa-zharikov.webp" alt="Жариков"><div><small>Артист</small><h3>Жариков</h3><p>Поп/рок-группа. Живое звучание и энергия музыки, объединяющая людей.</p></div></article>
+<article><img src="images/redesign/archive/guests/roman-mekh.webp" alt="Роман Мех"><div><small>Гость</small><h3>Роман Мех</h3><p>Военный корреспондент, фотограф, публицист</p></div></article>
+<article><img src="images/redesign/archive/artists/svetlana-larionova.webp" alt="Светлана Ларионова"><div><small>Артист</small><h3>Светлана Ларионова</h3><p>Певица, композитор, автор песен, победительница вокального шоу «Царица»</p></div></article>
+<article><img src="images/redesign/archive/artists/ayya-shilova.webp" alt="Айя Шилова"><div><small>Артист</small><h3>Айя Шилова</h3><p>Певица, актриса, автор песен, пресс-секретарь «Национальной студии патриотического кино»</p></div></article>
+<article><img src="images/redesign/archive/artists/ulyana-karakoz.webp" alt="Ульяна Каракоз"><div><small>Артист</small><h3>Ульяна Каракоз</h3><p>Певица, композитор, вокальный продюсер</p></div></article>
+</div>
+</div></section>
+<section class="light team section" id="team"><div class="wrap">
+<p class="kicker"><i></i> 04 / Организаторы</p>
+<div class="section-top"><div><h2>Команда проекта</h2><p>Люди, которые превращают идеи в события.</p></div><div class="scrollers" aria-label="Листать команду"><button type="button" data-scroll="-1" aria-label="Назад">←</button><button type="button" data-scroll="1" aria-label="Вперёд">→</button></div></div>
+<div class="team-grid" tabindex="0" aria-label="Карточки команды">
+<article><img src="images/redesign/site/maxim-miller.webp" alt="Максим Миллер"><div><small>01 / Организатор · продюсер · волонтёр</small><h3>Максим Миллер</h3><p>Объединяет артистов, волонтёров и общественных деятелей для благотворительных инициатив и гуманитарной помощи.</p><span>Музыкальный вечер «ДаБро»</span></div></article>
+<article><img src="images/redesign/site/yuriy-zalazaev.webp" alt="Юрий Залазаев"><div><small>02 / Арт-директор и веб-разработчик</small><h3>Юрий Залазаев</h3><p>Отвечает за визуальную концепцию, фирменный стиль, цифровую инфраструктуру и техническое сопровождение.</p><span>Музыкальный вечер «ДаБро»</span></div></article>
+</div></div></section>
+<section class="dark section reviews" id="reviews"><div class="wrap">
+<p class="kicker"><i></i> 05 / Обратная связь</p>
+<div class="section-top"><div><h2>Отзывы и благодарности</h2><p>Здесь появятся отклики гостей и участников, когда организаторы их проверят.</p></div><button class="button outline" type="button" data-dialog="review">Оставить отзыв <span aria-hidden="true">↗</span></button></div>
+<div id="reviewList" class="public-reviews" aria-live="polite"></div><div class="review-empty" id="reviewsEmpty"><span aria-hidden="true">“</span><div><h3>Пока нет опубликованных отзывов</h3><p>Были на вечере «ДаБро»? Расскажите, что запомнилось и что нам стоит улучшить.</p></div><a class="text-btn" href="archive.html">О мероприятии ↗</a></div>
+</div></section>
+<section class="dark support" id="donation"><div class="wrap support-card">
+<div class="support-image"><img src="images/redesign/heart.webp" alt="Руки складываются в сердце на фоне тёплого света"></div>
+<div class="support-copy"><p class="kicker"><i></i> 06 / Поддержка проекта</p><h2>Добро становится<br>больше, когда мы вместе.</h2><p>Будем благодарны за поддержку благотворительных инициатив проекта.</p><a class="button primary" href="https://pay.cloudtips.ru/p/3cb3d9eb" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♡</span> Поддержать проект</a></div>
+</div></section>
+</main>
+<footer class="site-foot" id="contacts"><div class="wrap foot-grid">
+<div><a class="wordmark" href="#main">ДаБро<span>✦</span></a><p>Благотворительный проект.<br>Вместе ради добрых дел.</p></div>
+<div><small>Разделы</small><a href="#about">О проекте</a><a href="archive.html">Прошедшие мероприятия</a><a href="#partners">Партнёры</a><a href="#team">Команда</a></div>
+<div><small>Связь</small><a href="https://t.me/dabrovmeste">Telegram · @dabrovmeste ↗</a><button type="button" data-dialog="contact">Связь с организаторами ↗</button><a href="admin.html">Организаторам ↗</a></div>
+<div class="foot-last"><span>ДаБро · Благотворительный проект</span><a href="#main">Наверх ↑</a></div>
+</div></footer>
+<dialog id="review"><div class="dialog-body"><button class="close" type="button" data-close aria-label="Закрыть">×</button><p class="kicker">Обратная связь</p><h2>Оставить отзыв</h2><p>Ваш отзыв появится на сайте после проверки. Не указывайте в отзыве телефон, адрес и другие личные данные.</p><form class="public-form" id="reviewForm">
+<label>Как к вам обращаться<input name="name" autocomplete="name" minlength="2" maxlength="80" placeholder="Например, Анна" required></label>
+<label>Мероприятие<select name="event" required><option value="dabro-2026-12-03">Благотворительный вечер «ДаБро»</option><option value="project">О проекте в целом</option></select></label>
+<label>Ваш отзыв<textarea name="review" rows="4" minlength="10" maxlength="1500" placeholder="Что запомнилось? Что улучшить?" required></textarea></label>
+<label class="consent"><input name="consent" type="checkbox" required> Разрешаю опубликовать отзыв вместе с указанным именем.</label>
+<div class="form-trap" aria-hidden="true"><label>Оставьте это поле пустым<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="button ink" type="submit">Отправить отзыв</button><p class="form-status" role="status"></p></form></div></dialog>
+<dialog id="contact"><div class="dialog-body"><button class="close" type="button" data-close aria-label="Закрыть">×</button><p class="kicker">Связь</p><h2>Связь с организаторами</h2><p>Оставьте сообщение, и организаторы увидят его в админ-панели.</p><form class="public-form" id="siteContactForm">
+<label>ФИО<input name="name" autocomplete="name" maxlength="150" required></label><label>Номер телефона<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label><label>Сообщение<textarea name="message" rows="4" maxlength="2000" required></textarea></label><button class="button ink" type="submit">Отправить</button><p class="form-status" role="status"></p></form></div></dialog>
+<script src="js/config.js?v=17"></script>
+<script src="js/public-reviews.js?v=20261204-1"></script>
+</body></html>

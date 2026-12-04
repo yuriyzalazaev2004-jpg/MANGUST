@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css?v=vip-map-2">
+<link rel="stylesheet" href="css/admin-redesign.css?v=20261204-1">
 </head>
 <body>
   <main class="admin-shell">
@@ -15,11 +16,11 @@
       <a class="back-link" href="index.html">← На сайт</a>
       <div class="brand-kicker">ДаБро</div>
       <h1>Панель проекта</h1>
-      <p class="login-copy">Вход только для организатора концерта.</p>
+      <p class="login-copy">Вход в рабочую зону для организаторов проекта.</p>
 
       <form id="loginForm" class="login-form">
         <label>
-          <span>Email</span>
+          <span>Электронная почта</span>
           <input id="adminEmail" type="email" autocomplete="username" required placeholder="organizer@example.ru">
         </label>
         <label>
@@ -32,7 +33,11 @@
     </section>
 
     <section class="dashboard hidden" id="dashboardView">
-      <header class="dashboard-header">
+      <aside class="admin-rail">
+<a class="admin-rail-brand" href="#admin-overview">ДаБро<span>✦</span></a><p>Рабочая зона</p>
+<nav aria-label="Разделы панели организатора">
+<a href="#admin-overview"><span aria-hidden="true">◈</span> Обзор</a><a href="#admin-archive"><span aria-hidden="true">▤</span> Архив</a><a href="#admin-messages"><span aria-hidden="true">✉</span> Сообщения</a><a href="#admin-reviews"><span aria-hidden="true">✦</span> Отзывы</a>
+</nav><a class="admin-rail-exit" href="index.html">На сайт ↗</a></aside><header class="dashboard-header" id="admin-overview">
         <div>
           <a class="back-link" href="index.html">← На сайт</a>
           <div class="brand-kicker">ДаБро</div>
@@ -46,7 +51,15 @@
         </div>
       </header>
 
-      <section class="table-card"><h2>Сообщения организаторам</h2><div id="contactMessages">Загрузка…</div></section><details class="table-card" style="margin-top:24px"><summary style="cursor:pointer;font-size:20px;font-weight:700">Прошедшие мероприятия — музыкальный вечер «ДаБро» · Завершён</summary><p class="muted">История бронирований и приглашений. Доступно только чтение и экспорт.</p><div class="stats-grid">
+      <section class="admin-section" id="admin-reviews" aria-labelledby="reviewTitle">
+<p class="admin-eyebrow">Обратная связь</p><h2 id="reviewTitle">Отзывы</h2><p class="muted admin-intro">Новые отзывы появятся на сайте только после публикации.</p>
+<div class="review-stats"><div class="stat-card"><span>На проверке</span><strong id="reviewCountPending">—</strong></div><div class="stat-card"><span>Опубликовано</span><strong id="reviewCountPublished">—</strong></div><div class="stat-card"><span>Скрыто</span><strong id="reviewCountHidden">—</strong></div></div>
+<section class="table-card review-panel" aria-labelledby="moderationTitle"><div class="review-tools"><h3 id="moderationTitle">Модерация</h3><button class="secondary-btn" id="reviewRefresh" type="button">Обновить отзывы</button></div>
+<div class="review-tools review-filters"><label for="reviewEvent">Мероприятие <select id="reviewEvent"><option value="">Все мероприятия</option><option value="dabro-2026-12-03">Музыкальный вечер «ДаБро»</option><option value="project">О проекте</option></select></label><div class="review-statuses" id="reviewStatuses" aria-label="Статус отзыва">
+<button type="button" data-status="all" aria-pressed="true">Все</button><button type="button" data-status="pending" aria-pressed="false">На проверке</button><button type="button" data-status="published" aria-pressed="false">Опубликованные</button><button type="button" data-status="hidden" aria-pressed="false">Скрытые</button>
+</div></div><p id="reviewNotice" class="review-notice" role="status" aria-live="polite"></p><div id="reviewList"></div></section></section>
+<section class="table-card admin-section admin-messages" id="admin-messages"><p class="admin-eyebrow">Связь с организаторами</p><h2>Сообщения организаторам</h2><div id="contactMessages">Загрузка…</div></section>
+<details class="table-card admin-section admin-archive" id="admin-archive"><summary>Прошедшие мероприятия</summary><p><strong>Музыкальный вечер «ДаБро»</strong> <span class="admin-archive-tag">Завершён</span></p><p class="muted">История бронирований и приглашений. Доступно только чтение и экспорт.</p><div class="stats-grid">
         <article class="stat-card">
           <span>Бронирований</span>
           <strong id="bookingCount">0</strong>
@@ -99,5 +112,6 @@
 
   <script src="js/config.js?v=10"></script>
   <script src="js/admin.js?v=archive-1"></script>
+<script src="js/admin-reviews.js?v=20261204-1"></script>
 </body>
 </html>
