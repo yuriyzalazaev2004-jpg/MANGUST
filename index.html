@@ -110,6 +110,17 @@
   #top .hero .hero-actions .btn-donate-hero {background:linear-gradient(110deg,#8c521e,#c89348 55%,#945a23)!important;color:#fffaf1!important;border:1px solid #d5ab70!important;border-radius:999px!important;}
 }
 </style>
+<style id="permanent-partners-style">
+#creative-partners .creative-partners-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:4px 0 16px}
+#creative-partners .creative-partner{min-width:0;border:1px solid rgba(183,138,69,.38);border-radius:18px;overflow:hidden;background:var(--surface,#fffaf1);box-shadow:0 10px 24px rgba(80,48,20,.08);text-align:left}
+#creative-partners .creative-portrait{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;background:#33271e;color:#e8b66f;font-size:32px}
+#creative-partners .creative-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#creative-partners .creative-info{padding:18px;min-height:100px;box-sizing:border-box}
+#creative-partners .creative-info h3{margin:0 0 6px;font-size:clamp(17px,2vw,24px);line-height:1.2;color:var(--text,#38281c)}
+#creative-partners .creative-info p{margin:0;color:var(--muted,#715a43);font-size:13px;line-height:1.4}
+#creative-partners .creative-hint{display:none}
+@media(max-width:760px){#creative-partners .creative-partners-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,260px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:14px;scrollbar-color:#b78a45 transparent}#creative-partners .creative-partner{scroll-snap-align:start}#creative-partners .creative-hint{display:block;color:var(--muted,#715a43);font-size:13px;margin:0 auto 8px;max-width:1100px}}
+</style>
 </head>
 <body>
   <nav class="navbar">
@@ -161,6 +172,17 @@
 
     
 
+    <section class="artists-section" id="creative-partners" aria-labelledby="creative-partners-title">
+<div class="section-head left-head"><h2 class="section-title" id="creative-partners-title">Друзья и партнёры проекта</h2><p class="section-subtitle">Люди, которые разделяют наши ценности, поддерживают благотворительные инициативы и вместе с нами помогают делать мир добрее.</p></div>
+<p class="creative-hint">Листайте, чтобы увидеть всех партнёров →</p>
+<div class="creative-partners-grid" tabindex="0" aria-label="Постоянные творческие партнёры проекта">
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">АК</span><img src="images/guests/anton-karpov.jpg" alt="Антон Карпов" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Антон Карпов</h3><p>Творческий партнёр проекта</p></div></article>
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">Ж</span><img src="images/artists/gruppa-zharikov.jpg" alt="Жариков" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Жариков</h3><p>Творческий партнёр проекта</p></div></article>
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">РМ</span><img src="images/guests/roman-mekh.jpg" alt="Роман Мех" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Роман Мех</h3><p>Творческий партнёр проекта</p></div></article>
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">СЛ</span><img src="images/artists/svetlana-larionova.jpg" alt="Светлана Ларионова" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Светлана Ларионова</h3><p>Творческий партнёр проекта</p></div></article>
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">АШ</span><img src="images/artists/ayya-shilova.jpg" alt="Айя Шилова" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Айя Шилова</h3><p>Творческий партнёр проекта</p></div></article>
+<article class="creative-partner"><div class="creative-portrait"><span aria-hidden="true">УК</span><img src="images/artists/ulyana-karakoz.jpg" alt="Ульяна Каракоз" loading="lazy" onerror="this.style.display='none'"></div><div class="creative-info"><h3>Ульяна Каракоз</h3><p>Творческий партнёр проекта</p></div></article>
+</div></section>
     <section class="artists-section" id="team" aria-labelledby="team-title">
       <div class="section-head left-head"><h2 class="section-title" id="team-title">Команда проекта</h2></div>
       <div class="team-controls"><button type="button" id="teamPrev" aria-label="Предыдущий участник" aria-controls="teamTrack">←</button><button type="button" id="teamNext" aria-label="Следующий участник" aria-controls="teamTrack">→</button></div>
