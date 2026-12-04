@@ -1,0 +1,64 @@
+:root{--dark:#16120f;--deep:#0f0c09;--gold:#edb968;--white:#fff1d9;--light-muted:#d7c6b1}
+.site-head{background:#15100cee;border-color:#46321a}
+.nav-row nav{gap:clamp(10px,1.35vw,22px)}
+.nav-organizer{color:#f5ce92}
+.nav-toggle i{width:20px;height:2px;border-radius:4px}.nav-toggle{gap:4px}
+.wordmark{color:#efb76b}
+.button,.head-cta{border-radius:999px;transition:background-color .2s,border-color .2s,box-shadow .3s,transform .2s}
+.button:hover,.head-cta:hover{transform:translateY(-1px)}
+.button.primary,.gold-pulse{background:linear-gradient(180deg,#fbd287 0%,#d99a47 43%,#8a531f 100%);color:#160e06;border-color:#e4af63;box-shadow:inset 0 1px 0 #ffe2aa}
+.gold-pulse{animation:dabro-subtle-pulse 3.1s ease-in-out infinite}
+@keyframes dabro-subtle-pulse{0%,100%{box-shadow:inset 0 1px 0 #ffe2aa,0 0 0 #e7aa5812}50%{box-shadow:inset 0 1px 0 #ffe2aa,0 0 17px #e7aa5865}}
+.button.primary:hover,.gold-pulse:hover{background:linear-gradient(180deg,#ffe2a9,#e9ab5d 48%,#ac6e2b);color:#160e06}
+.about-button,.button.outline.about-button{background:#f4dfbb;border-color:#f4dfbb;color:#231408}
+.hero{background-color:#171009;background-position:center 42%;background-image:url('../images/redesign/hero.webp')}
+.hero:before{background:linear-gradient(90deg,#120e0ad5 0%,#140d0663 50%,transparent 84%),linear-gradient(0deg,#18120e 0%,transparent 22%),radial-gradient(ellipse at 87% 45%,#da842134,transparent 58%)}
+.hero-grid{min-height:570px;grid-template-columns:1fr 1.02fr;gap:0 12px}
+.hero h1{font-size:clamp(57px,6.6vw,99px);line-height:.98;font-weight:700;letter-spacing:-.05em;margin:15px 0 16px}
+.hero h1 em{color:#edb968;font-style:normal;font-weight:700}
+.hero-copy{padding:42px 0}
+.hero-visual{padding:14px 0 3px}.hero-visual img{width:min(100%,560px);filter:drop-shadow(0 11px 22px #ef9b263d)}
+.orbit{display:none}.hero-note{border-color:#5a3f24;color:#c9a578}
+.hero .kicker{display:inline-flex;border:1px solid #916335;border-radius:999px;padding:5px 9px;color:#ffd082}
+.about{position:relative;isolation:isolate;padding:50px 0 0;background:#18120e}
+.about-visual{position:absolute;inset:0;min-height:0;z-index:-1;background:linear-gradient(90deg,#18120e 3%,#18120ef2 30%,#18120e4d 62%,transparent 94%),linear-gradient(0deg,#18120e 0%,transparent 28%),url('../images/redesign/kremlin-night.webp') right 55%/cover no-repeat;border-radius:0}
+.about-visual:after{display:none}.about-grid{display:block;position:relative;isolation:isolate}.about-visual{inset:-50px min(-44px,(1200px - 100vw)/2) 0}
+.about-copy{position:relative;z-index:1;max-width:575px;padding-bottom:24px}.about-copy h2{color:#f9deb5;margin:9px 0 13px}
+.about-copy p:not(.kicker){color:#f5e7d4;text-wrap:pretty}.about-contact{border-color:#b38348;color:#ffe1b3;background:#2c1e12c2}
+.ethos{position:relative;margin-top:8px;border-top:1px solid #5b432f;color:#e8d2b6;gap:14px}
+.ethos small,.section-counter{color:#e8b972}
+.archive{background:#1b1612}.section-top{margin-bottom:20px}.section-top h2,.team h2,.friends h2,.reviews h2{color:#f6d29e}
+.event-card{position:relative;min-height:340px;display:grid;grid-template-columns:1.28fr 1fr;border:1px solid #986d3a;border-radius:15px;background:#281a12}
+.event-copy h3{color:#fff3dd}.event-meta span:first-child{background:#f3be75;color:#241509;border-radius:999px}
+.event-img>span{border-radius:5px}.event-img img{object-position:center 52%}
+.friends,.team{background:#18130f;border-top:1px solid #4a331f}
+.friend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.friend-grid article{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:0;border:1px solid #73532f;border-radius:15px;background:#272019;box-shadow:none}
+.friend-grid article>div{padding:15px 17px;min-height:115px;flex:1}
+.friend-grid img{width:100%;height:auto;aspect-ratio:3/4;object-position:center;border-radius:0}
+.friend-grid h3{color:#fff0d6;font-size:23px}
+.friend-grid p{color:#e5d0b6;font-size:13px}
+.friend-grid small,.team-grid small{color:#efbe7b}
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.team-grid article{border-color:#73532f;border-radius:16px;background:#272019}
+.team-grid h3{color:#fff0d6}.team-grid p{color:#e5d0b6}.team-grid article span{color:#d5a676;border-color:#64472e}.scrollers button{border-color:#a57242;color:#efbc78;border-radius:50%}.scrollers button:disabled{opacity:.35}
+.review-empty,.public-review{border-radius:14px;border-color:#62472d;background:#251c14}
+.support-card{border-radius:16px;border-color:#956a39}.support-copy h2{color:#f9e1bc}
+.site-foot{border-color:#51371f}
+@media(max-width:1020px){.about-visual{inset:-50px -28px 0}}
+@media(max-width:890px){.nav-row{gap:12px}.nav-row nav{gap:9px;font-size:11px}}
+@media(max-width:760px){
+.nav-row{gap:8px}.nav-row nav a,.nav-row nav a.nav-organizer{font-size:14px}.nav-row nav a.nav-organizer{color:#f3c58b}
+.hero-grid{min-height:0}.hero-copy{padding:0 0 20px}.hero-visual{min-height:185px;padding:12px 0 6px}.hero-visual img{width:min(87%,303px);max-height:149px}.hero h1{font-size:clamp(44px,11vw,62px);line-height:1.02;margin:8px 0 10px}.hero h1 span{display:inline}.desktop-title-break{display:none}.hero .kicker{font-size:9px;padding:4px 8px}
+.hero:before{background:linear-gradient(0deg,#18120e 1%,#18120eb0 43%,transparent 91%),radial-gradient(ellipse at 82% 25%,#ed971e37,transparent 62%)}.hero{background-size:auto 103%;background-position:66% top}
+.about{padding:20px 0 0}.about-grid{border:1px solid #855b32;border-radius:15px;overflow:hidden;padding:15px 13px;min-height:320px}.about-visual{inset:0;background:linear-gradient(90deg,#18120ef9 0%,#18120ed1 51%,#18120e45 100%),linear-gradient(0deg,#18120e 0%,transparent 46%),url('../images/redesign/kremlin-night.webp') right bottom/auto 84% no-repeat;background-color:#18120e}
+.about-copy{padding-bottom:0}.about-copy h2{font-size:34px}.about-copy p:not(.kicker){font-size:13px;max-width:96%}.ethos{display:grid;grid-template-columns:1fr 1fr;gap:0 9px;border-color:#5a3c21;margin-top:14px;padding:5px 0}.ethos span{font-size:11px;padding:6px 0!important}.ethos span:last-child{grid-column:1/-1}
+.event-card{display:block;min-height:0}.event-img{min-height:204px}.event-copy h3{font-size:25px}.friends .friend-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(73vw,260px);grid-template-columns:none;overflow-x:auto;gap:13px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:9px;scrollbar-color:#ad743d #271c14}.friend-grid article{scroll-snap-align:start}.friend-grid img{height:auto;aspect-ratio:3/4}.friend-grid article>div{min-height:111px;padding:11px}
+.friend-grid h3{font-size:21px}.team-grid{grid-template-columns:none;grid-auto-columns: min(91%,340px);justify-content:flex-start}.team-grid article{min-height:0}.team-grid img{height:250px;object-position:center 31%}.team-grid article>div{grid-template-rows:24px 29px minmax(65px,auto) auto}
+}
+@media(max-width:350px){.hero h1{font-size:39px}.about-copy h2{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.gold-pulse{animation:none}.button,.head-cta{transition:none}}
+.friend-grid .artist-genre,.friend-grid .artist-description{display:block}
+.friend-grid .artist-description{margin-top:4px}
+@media(min-width:761px){.about-visual{background-size:100% 100%,100% 100%,auto 108%;background-position:center,center,right center}}
+@media(max-width:760px){.about-visual{background:linear-gradient(90deg,#18120e 0%,#18120edd 45%,#18120e32 100%),linear-gradient(0deg,#18120e 0%,transparent 42%),url('../images/redesign/kremlin-night.webp') right bottom/auto 100% no-repeat;background-color:#18120e}}

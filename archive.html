@@ -19,15 +19,28 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dabrovmeste.ru/images/dabro-preview.jpg">
 
-  <link rel="stylesheet" href="css/archive-redesign.css?v=20261204">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=dabro-hall-scroll-20261128">
+  <link rel="stylesheet" href="css/archive-redesign.css?v=20261204-restore">
 </head>
-<body><a class="skip" href="#main">К содержанию</a>
-<header class="arc-header"><div class="arc-wrap arc-nav">
-<a class="arc-brand" href="index.html" aria-label="ДаБро, главная">ДаБро<span aria-hidden="true">✦</span></a>
-<nav class="arc-desktop" aria-label="Навигация по проекту"><a href="index.html#about">О проекте</a><a href="archive.html" aria-current="page">Прошедшие мероприятия</a><a href="index.html#team">Команда</a><a href="index.html#reviews">Отзывы</a></nav>
-<button type="button" class="arc-header-cta" data-dialog="contact-dialog">Связаться <span aria-hidden="true">↗</span></button>
-<details class="arc-mobile"><summary aria-label="Открыть меню"><i></i><i></i></summary><nav aria-label="Навигация по проекту"><a href="index.html">На главную</a><a href="index.html#about">О проекте</a><a href="archive.html" aria-current="page">Прошедшие мероприятия</a><a href="index.html#team">Команда</a><a href="index.html#reviews">Отзывы</a><button type="button" data-dialog="contact-dialog">Связь с организаторами</button></nav></details>
-</div></header>
+<body class="archive-page"><a class="skip" href="#main">К содержанию</a>
+<nav class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html">ДаБро</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#artists">Музыкальная программа</a></li>
+        <li><a href="index.html">На главную</a></li>
+
+        <li><a class="nav-telegram-link" href="https://t.me/dabrovmeste" target="_blank" rel="noopener noreferrer"><svg class="telegram-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.5 6c.4-.4-.1-.6-.6-.3L6 13.2l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.3 2.7c1.2-.5 2.1.3 1.6 1.9Z"/></svg><span>Мы в Telegram</span></a></li>
+        <li><button class="nav-contact-link" data-dialog="contact-dialog" type="button">Связь с организаторами</button></li>
+        <li><a href="index.html#reviews">Отзывы</a></li>
+        <li><a href="admin.html">Организаторам</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
+  </nav>
 <main id="main">
 <section class="arc-hero arc-wrap" aria-labelledby="archive-title">
 <div class="arc-hero-copy"><p class="arc-kicker"><span class="arc-dot"></span> АРХИВ ПРОЕКТА / СОБЫТИЕ 01</p>
@@ -42,31 +55,112 @@
 <dl class="arc-event-card"><div class="arc-event-card-top"><span class="arc-status"><span>●</span> Завершён</span><span class="arc-muted">12+</span></div>
 <div><dt>КОНЦЕРТ</dt><dd>3 декабря 2026 года</dd></div><div><dt>ПЛОЩАДКА</dt><dd>«Золотое кольцо»<small>Тимирязевская улица, 17 · Москва</small></dd></div><div><dt>ВРЕМЯ</dt><dd>19:00–20:30 <small>Сбор гостей с 18:00</small></dd></div></dl>
 </section>
-<section class="arc-paper" id="artists"><div class="arc-wrap arc-section">
-<div class="arc-section-head"><div><p class="arc-kicker">01 / НА СЦЕНЕ</p><h2>Музыкальная программа</h2></div><p>Исполнители благотворительного вечера.</p></div>
-<div class="arc-artist-grid"><article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/sasha-potapova.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Саша Потапова</h3><p>Рок-группа</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/svetlana-larionova.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Светлана Ларионова</h3><p>Певица, композитор, автор песен, победительница вокального шоу «Царица»</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/artem-levashov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Артём Левашов</h3><p>LEVART · певец, солист группы «Мишель»</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/ulyana-karakoz.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Ульяна Каракоз</h3><p>Певица, композитор, вокальный продюсер</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/gruppa-zharikov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Жариков</h3><p><span class="artist-genre">Поп/рок группа</span><span class="artist-description">Живое звучание и энергия музыки, объединяющая людей.</span></p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/stas-kondakov-new.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Стас Кондаков</h3><p>Российский музыкант, автор песен, лидер рок-группы «Акустический лес».</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/dmitry-klychkov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Дмитрий Клычков и группа «АртиШок»</h3><p>Заслуженный артист Республики Абхазия<br>Участник шоу «Голос»<br>Автор-исполнитель<br>Жанр: рок / поп-рок</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/artists/ayya-shilova.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Айя Шилова</h3><p>Певица, актриса, автор песен, пресс-секретарь «Национальной студии патриотического кино».</p></div></article></div>
-</div></section>
-<section id="guests" class="arc-wrap arc-section">
-<div class="arc-section-head"><div><p class="arc-kicker">02 / В ЗАЛЕ</p><h2>Гости вечера</h2></div><p>Встречаем тех, кто был частью события.</p></div>
-<div class="arc-guest-grid"><article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/yana-poplavskaya.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Яна Поплавская</h3><p>Актриса<br>Теле- и радиоведущая<br>Общественный деятель</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/roman-sorokin.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Роман Сорокин</h3><p>Поэт<br>Артист<br>Режиссёр Московского театра поэтов Влада Маленко</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/roman-mekh.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Роман Мех</h3><p>Военный корреспондент<br>Фотограф<br>Публицист</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/andrey-filimonov-papirus.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Андрей Филимонов «Папирус»</h3><p>Блогер<br>Писатель, автор книг<br>Общественный деятель</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/olga-lebedeva.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Ольга Лебедева</h3><p>Заслуженная артистка России<br>Актриса театра и кино<br>Общественный деятель</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/boris-legenda.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Борис Легенда</h3><p>Видеопродюсер<br>Блогер<br>Автор медиапроектов</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/grigory-kubatyan.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Григорий Кубатьян</h3><p>Журналист, писатель<br>Военкор «Комсомольской правды»</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/anton-karpov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Антон Карпов</h3><p>Военный корреспондент<br>Писатель<br>Член Союза писателей России</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/anna-dolgareva.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Анна Долгарева</h3><p>Поэтесса<br>Журналистка, военный корреспондент<br>Член Союза писателей России</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/igor-tarasov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Игорь Тарасов</h3><p>Вокалист группы «Лампасы»</p></div></article>
-<article class="arc-person"><div class="arc-portrait"><img src="images/redesign/archive/guests/artur-nazarov.webp" alt="" loading="lazy"></div><div class="arc-person-text"><h3>Назаров Артур Юрьевич</h3><p>Певец, автор патриотических песен<br>Руководитель ЦТИ «Голоса Победы»<br>Член Союза соратников Президента</p></div></article></div>
-</section>
+<section class="artists-section" id="artists">
+      <div class="section-head left-head">
+
+        <h2 class="section-title">Музыкальная программа</h2>
+        <p class="section-subtitle">На сцене — музыкальные исполнители благотворительного вечера.</p>
+      </div>
+      <div class="artists-grid">
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/sasha-potapova.jpg" alt="Саша Потапова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СП</span></div>
+          <h3>Саша Потапова</h3><p>Рок-группа</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/svetlana-larionova.jpg" alt="Светлана Ларионова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СЛ</span></div>
+          <h3>Светлана Ларионова</h3><p>Певица, композитор, автор песен, победительница вокального шоу «Царица»</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/artem-levashov.jpg" alt="Артём Левашов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АЛ</span></div>
+          <h3>Артём Левашов</h3><p>LEVART · певец, солист группы «Мишель»</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/ulyana-karakoz.jpg" alt="Ульяна Каракоз" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">УК</span></div>
+          <h3>Ульяна Каракоз</h3><p>Певица, композитор, вокальный продюсер</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/gruppa-zharikov.jpg" alt="Жариков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">Ж</span></div>
+          <h3>Жариков</h3><p><span class="artist-genre">Поп/рок группа</span><span class="artist-description">Живое звучание и энергия музыки, объединяющая людей.</span></p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/stas-kondakov-new.jpg" alt="Стас Кондаков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СК</span></div>
+          <h3>Стас Кондаков</h3><p>Российский музыкант, автор песен, лидер рок-группы «Акустический лес».</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/dmitry-klychkov.jpg" alt="Дмитрий Клычков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ДК</span></div>
+          <h3>Дмитрий Клычков и группа «АртиШок»</h3><p>Заслуженный артист Республики Абхазия<br>Участник шоу «Голос»<br>Автор-исполнитель<br>Жанр: рок / поп-рок</p>
+        </article>
+
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/ayya-shilova.jpg" alt="Айя Шилова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АШ</span></div>
+          <h3>Айя Шилова</h3><p>Певица, актриса, автор песен, пресс-секретарь «Национальной студии патриотического кино».</p>
+        </article>
+      </div>
+    </section>
+<section class="guests-section" id="guests">
+      <div class="section-head left-head">
+        <h2 class="section-title">Гости вечера</h2>
+      </div>
+      <p class="guests-scroll-hint">Все гости в одном списке. Прокрутите его вниз ↓</p>
+      <div class="guests-grid" tabindex="0" aria-label="Гости вечера, вертикальная прокрутка">
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/yana-poplavskaya.jpg" alt="Яна Поплавская" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ЯП</span></div>
+          <h3>Яна Поплавская</h3>
+          <p class="guest-description">Актриса<br>Теле- и радиоведущая<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/roman-sorokin.jpg" alt="Роман Сорокин" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">РС</span></div>
+          <h3>Роман Сорокин</h3>
+          <p class="guest-description">Поэт<br>Артист<br>Режиссёр Московского театра поэтов Влада Маленко</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/roman-mekh.jpg" alt="Роман Мех" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">РМ</span></div>
+          <h3>Роман Мех</h3>
+          <p class="guest-description">Военный корреспондент<br>Фотограф<br>Публицист</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/andrey-filimonov-papirus.jpg" alt="Андрей Филимонов — Папирус" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АФ</span></div>
+          <h3>Андрей Филимонов «Папирус»</h3>
+          <p class="guest-description">Блогер<br>Писатель, автор книг<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/olga-lebedeva.jpg" alt="Ольга Лебедева" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ОЛ</span></div>
+          <h3>Ольга Лебедева</h3>
+          <p class="guest-description">Заслуженная артистка России<br>Актриса театра и кино<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/boris-legenda.jpg" alt="Борис Легенда" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">БЛ</span></div>
+          <h3>Борис Легенда</h3>
+          <p class="guest-description">Видеопродюсер<br>Блогер<br>Автор медиапроектов</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/grigory-kubatyan.png" alt="Григорий Кубатьян" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ГК</span></div>
+          <h3>Григорий Кубатьян</h3>
+          <p class="guest-description">Журналист, писатель<br>Военкор «Комсомольской правды»</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/anton-karpov.jpg" alt="Антон Карпов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АК</span></div>
+          <h3>Антон Карпов</h3>
+          <p class="guest-description">Военный корреспондент<br>Писатель<br>Член Союза писателей России</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/anna-dolgareva.jpg" alt="Анна Долгарева" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АД</span></div>
+          <h3>Анна Долгарева</h3>
+          <p class="guest-description">Поэтесса<br>Журналистка, военный корреспондент<br>Член Союза писателей России</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/igor-tarasov.png" alt="Игорь Тарасов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ИТ</span></div>
+          <h3>Игорь Тарасов</h3>
+          <p class="guest-description">Вокалист группы «Лампасы»</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/artur-nazarov.png" alt="Назаров Артур Юрьевич" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АН</span></div>
+          <h3>Назаров Артур Юрьевич</h3>
+          <p class="guest-description">Певец, автор патриотических песен<br>Руководитель ЦТИ «Голоса Победы»<br>Член Союза соратников Президента</p>
+        </article>
+      </div>
+    </section>
 <section id="media" class="arc-wrap arc-section">
 <div class="arc-section-head"><div><p class="arc-kicker">03 / В КАДРЕ</p><h2>Медиа</h2></div><p>Команды и люди, освещавшие событие.</p></div>
 <div class="arc-media-grid">
@@ -76,10 +170,21 @@
 </div>
 </section>
 <section id="support" class="arc-wrap arc-section arc-history"><div><p class="arc-kicker">04 / ИСТОРИЯ СОБЫТИЯ</p><h2>Цель вечера</h2></div><p>Вечер объединил концертную программу, благотворительную инициативу и церемонию награждения волонтёров. Событие завершилось 3 декабря 2026 года. Эта страница хранит сведения о нём.</p></section>
-<section id="hall" class="arc-paper"><div class="arc-wrap arc-section">
-<div class="arc-section-head"><div><p class="arc-kicker">05 / ПЛОЩАДКА</p><h2>Схема зала</h2></div><p>Исторический план рассадки. Регистрация завершена.</p></div>
-<figure class="arc-hall"><img src="images/redesign/archive/new-hall-scheme.webp" loading="lazy" alt="Архивная схема зала «Золотое кольцо»"><figcaption><span>«Золотое кольцо» · Москва</span><button type="button" class="arc-textlink" data-dialog="hall-dialog">Посмотреть крупнее <span aria-hidden="true">↗</span></button></figcaption></figure>
-</div></section>
+<section class="hall-section" id="hall">
+      <div class="section-head">
+        <p class="eyebrow">План рассадки</p>
+        <h2 class="section-title">Схема зала</h2>
+        <p class="section-subtitle">Архивная схема рассадки. Регистрация завершена. На телефоне схему можно прокручивать по горизонтали.</p>
+      </div>
+
+      <div class="hall-wrapper" tabindex="0" role="region" aria-label="Архивная схема зала; прокручивается по горизонтали"><div class="hall-container" id="hallContainer">
+        <div class="stage-label">СЦЕНА</div><div class="stage-bar"></div>
+        <div class="hall-floor" id="hallFloor"></div>
+
+
+      </div></div>
+      <button class="btn-zoom" id="btnZoom" type="button" aria-controls="hallContainer" aria-pressed="false">Увеличить схему</button>
+    </section>
 <section id="organizers" class="arc-wrap arc-section">
 <div class="arc-section-head"><div><p class="arc-kicker">06 / ВМЕСТЕ</p><h2>Организаторы<br>и партнёры</h2></div><p>Команды и организации, участвовавшие в подготовке события.</p></div>
 <div class="arc-partner-grid"><article class="arc-partner"><div class="arc-partner-logo"><img src="images/redesign/archive/partners/organizer-1.webp" loading="lazy" alt=""></div><strong>Организатор</strong></article>
@@ -96,7 +201,6 @@
 </div></section>
 </main>
 <footer class="arc-footer"><div class="arc-wrap"><div class="arc-footer-main"><a class="arc-brand" href="index.html" aria-label="ДаБро, главная">ДаБро<span aria-hidden="true">✦</span></a><p>Вместе ради добрых дел</p><div><button type="button" class="arc-footer-contact" data-dialog="contact-dialog">Связь с организаторами</button><a href="https://t.me/dabrovmeste">Telegram ↗</a><a href="admin.html">Организаторам</a></div></div><div class="arc-footer-note">ДаБро · Архив проекта <a href="#main">К началу ↑</a></div></div></footer>
-<dialog id="hall-dialog" class="arc-dialog" aria-labelledby="hall-dialog-title"><form method="dialog"><button class="arc-dialog-close" aria-label="Закрыть">×</button></form><h2 id="hall-dialog-title">Схема зала</h2><p>На телефоне схему можно прокручивать по горизонтали.</p><div class="arc-hall-large"><img src="images/redesign/archive/new-hall-scheme.webp" alt="Архивная схема зала «Золотое кольцо»"></div><details class="arc-hall-details"><summary>Посмотреть ряды и номера мест</summary><div class="arc-hall-seats"><div id="hallContainer"><strong class="arc-stage">СЦЕНА</strong><div id="hallFloor"></div></div></div></details></dialog>
 <dialog id="contact-dialog" class="arc-dialog arc-contact" aria-labelledby="contact-title">
 <form method="dialog"><button class="arc-dialog-close" aria-label="Закрыть">×</button></form>
 <p class="arc-kicker">ОБРАТНАЯ СВЯЗЬ</p><h2 id="contact-title">Связь с организаторами</h2>
@@ -110,13 +214,18 @@
 </dialog>
 <script src="js/config.js?v=17"></script><script src="js/archive-app.js?v=1"></script>
 <script>
+document.getElementById('btnZoom')?.addEventListener('click', event => {
+  const button = event.currentTarget;
+  requestAnimationFrame(() => button.setAttribute('aria-pressed', String(document.getElementById('hallContainer')?.dataset.zoomed === '1')));
+});
 document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => {
   const panel = document.getElementById(button.dataset.dialog);
   if (!panel) return;
-  const mobileMenu = button.closest('details.arc-mobile');
-  if (mobileMenu) mobileMenu.open = false;
+  const mobileMenu = button.closest('#navLinks');
+  const burger = document.getElementById('burger');
+  const wasMobileOpen = burger?.getAttribute('aria-expanded') === 'true';
   panel.showModal();
-  if (mobileMenu) panel.addEventListener('close', () => mobileMenu.querySelector('summary').focus(), {once: true});
+  if (mobileMenu && wasMobileOpen) panel.addEventListener('close', () => burger?.focus(), {once: true});
 }));
 </script>
 </body></html>

@@ -30,7 +30,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .arc-textlink{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:14px;font-weight:700;line-height:1.25;border:0;background:none;text-decoration:underline;text-underline-offset:5px;padding:0}
 .arc-return{margin-top:30px}
 .arc-cover{height:365px;position:relative;overflow:hidden;border:1px solid #78583a;border-radius:12px;background:#39261a;isolation:isolate}
-.arc-cover-art{position:absolute;inset:0;background:linear-gradient(180deg,#100b0800 25%,#140d08d9 100%),url(../images/redesign/concert.webp) center 52% / cover,radial-gradient(ellipse at 68% 28%,#885e37,#322117 66%);z-index:-1}
+.arc-cover-art{position:absolute;inset:0;background:linear-gradient(180deg,#100b0800 25%,#140d08d9 100%),url(../images/redesign/concert-live.webp) center 52% / cover,url(../images/redesign/concert.webp) center 52% / cover,radial-gradient(ellipse at 68% 28%,#885e37,#322117 66%);z-index:-1}
 .arc-cover-info{position:absolute;bottom:40px;left:25px;display:grid;gap:0}
 .arc-cover-info>span{font-size:11px;letter-spacing:.18em;color:#ffdfae;font-weight:800}
 .arc-cover-info strong{font:500 clamp(36px,5vw,69px)/1 var(--serif);letter-spacing:-.065em;color:#fff4de}
@@ -167,16 +167,17 @@ h2{font:500 clamp(36px,4.4vw,65px)/1 var(--serif);letter-spacing:-.045em;margin-
 .arc-contact-fields textarea{resize:vertical;min-height:84px}
 .arc-contact-fields .arc-button{justify-self:start}
 #contactStatus{min-height:1.55em;color:#57331d;font-size:14px;padding-top:3px}
-.arc-hall-details{margin-top:16px;border-top:1px solid #d5c6b4;padding-top:10px}
-.arc-hall-details summary{cursor:pointer;font-weight:700}
-.arc-hall-seats{overflow-x:auto;margin:8px 0}
-#hallContainer{min-width:655px;width:100%;text-align:center}
-.arc-stage{display:block;color:#533622;border-block:1px solid #ac8f72;background:#dfc7a8;padding:5px;font-size:12px;letter-spacing:.13em}
-#hallFloor{padding:9px 5px}
-#hallFloor h3{margin:12px 0 5px;color:#66472f;font-size:12px}
-#hallFloor .diagram-row{display:grid;grid-template-columns:1fr 22px 1fr;gap:5px;align-items:center;margin-bottom:3px}
-#hallFloor .diagram-bank{display:flex;gap:2px;white-space:nowrap}
-#hallFloor .left-bank{justify-content:end}
-#hallFloor .diagram-row-number{font-size:11px;font-weight:700}
-#hallFloor .seat{width:14px;height:16px;border:1px solid #b39a7f;padding:0;border-radius:2px;background:#e8daca;color:#5a4839;text-align:center;font-size:7px;line-height:1;cursor:default}
 .arc-partner:is(a):hover{background:#33271c;border-color:#946a48}
+
+/* Original navigation, portrait grids and inline hall; match archive chrome only. */
+html:has(.archive-page){scroll-padding-top:76px}
+.archive-page{padding-top:58px}
+.archive-page .navbar{background:rgba(25,21,18,.96);border-bottom-color:#49372b;box-shadow:none}
+.archive-page .navbar .logo{color:#f4d0a0}
+.archive-page .navbar .nav-burger{color:#f1d0a0}
+.archive-page .arc-dialog{margin:auto;max-height:calc(100dvh - 30px)}
+.archive-page #hall .hall-wrapper:focus-visible{outline:2px solid #9c6039;outline-offset:3px}
+.archive-page #hall .btn-zoom{min-height:44px}
+@media(min-width:761px){
+  .archive-page .navbar .nav-links a,.archive-page .navbar .nav-links .nav-contact-link{color:#f0dfc8!important}
+}

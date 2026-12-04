@@ -1,0 +1,16 @@
+.review-shortcut{display:inline-flex;align-items:center;text-decoration:none}
+#admin-reviews{margin:24px 0;scroll-margin-top:14px}
+.admin-eyebrow{font-size:11px;font-weight:750;color:var(--olive);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+#admin-reviews h2{margin:0 0 4px}#admin-reviews .admin-intro{margin:4px 0 12px}
+.review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.review-tools,.review-statuses,.review-item-head,.review-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.review-tools{justify-content:space-between;margin-bottom:10px}.review-tools h3{margin:0}.review-filters{justify-content:flex-start}
+.review-filters label{font-size:13px;font-weight:650}.review-filters select,.review-statuses button{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:7px 9px;min-height:38px;color:var(--text);font:inherit}
+.review-statuses button[aria-pressed=true]{background:#e2d6c6;color:#423120;font-weight:700}
+.review-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.review-item small,.review-notice{color:var(--muted)}.review-notice[data-error=true]{color:#8f403b}
+.review-notice:empty{display:none}.review-item p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-badge{background:#f1e3cf;color:#65421e;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.review-badge[data-state=published]{background:#dcebdd;color:#315539}.review-badge[data-state=hidden]{background:#eae5df;color:#655749}
+.review-action-primary{font-weight:750}.review-empty{color:var(--muted)}
+@media(max-width:670px){.review-stats{gap:4px}.review-stats .stat-card{padding:9px 6px;min-width:0}.review-stats .stat-card span{font-size:10px}.review-stats .stat-card strong{font-size:22px}.review-item{grid-template-columns:1fr}.review-filters label{width:100%}.review-filters select{display:block;width:100%;margin-top:3px}.review-statuses button{font-size:12px;padding:6px}.review-tools h3{font-size:20px}}
