@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архив проектов — ДаБро</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=dabro-hall-scroll-20261128">
+<style id="media-visual-repair">
+/* Media card repair: 23 Nov — unified visual system */
+.media-section .media-team-card,
+.media-section .smooth-media-combined {color:#f6f1e9!important;}
+.media-section .media-team-card h3,
+.media-section .media-team-card strong {color:#fff6e9!important;}
+.media-section .media-team-card span,
+.media-section .media-team-card .smooth-media-description {color:#e9e1d7!important;}
+.media-section .media-team-card .media-team-kicker {color:#f1c36a!important;}
+.media-section .media-team-brand {display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;}
+.media-section .media-logo-panel {
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:210px!important;min-width:210px!important;height:85px!important;
+ padding:12px 18px!important;box-sizing:border-box!important;
+ border-radius:14px!important;background:#f7f4ed!important;
+ box-shadow:0 4px 18px rgba(0,0,0,.16)!important;
+}
+.media-section .media-logo-panel img {
+ display:block!important;width:100%!important;max-width:175px!important;
+ height:61px!important;max-height:61px!important;object-fit:contain!important;
+}
+.media-section .smooth-media-combined {display:block!important;padding:28px!important;}
+.media-section .smooth-media-combined .smooth-media-heading {display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:wrap!important;margin-bottom:18px!important;}
+.media-section .smooth-media-combined .smooth-media-heading h3 {margin:0!important;color:#fff6e9!important;}
+.media-section .smooth-media-combined .smooth-media-description {font-size:15px!important;line-height:1.65!important;margin:0 0 24px!important;opacity:1!important;}
+.media-section .smooth-media-combined .smooth-media-representatives {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;}
+.media-section .smooth-media-combined .smooth-representative {
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:18px!important;padding:16px!important;min-width:0!important;
+ background:rgba(255,255,255,.055)!important;
+ border:1px solid rgba(233,199,127,.22)!important;border-radius:18px!important;
+}
+.media-section .smooth-media-combined .smooth-representative .media-team-photo {
+ width:150px!important;min-width:150px!important;max-width:150px!important;
+ height:150px!important;flex:0 0 150px!important;border-radius:50%!important;
+ overflow:hidden!important;border:2px solid rgba(233,199,127,.7)!important;
+}
+.media-section .smooth-media-combined .smooth-representative .media-team-photo img {width:100%!important;height:100%!important;object-fit:cover!important;}
+.media-section .smooth-media-combined .smooth-representative-details {display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;}
+.media-section .smooth-media-combined .smooth-representative-details strong {display:block!important;font-size:18px!important;line-height:1.3!important;}
+.media-section .smooth-media-combined .smooth-representative-details span {display:block!important;font-size:14px!important;line-height:1.4!important;}
+.media-section .smooth-media-combined .media-team-photo--placeholder {background:#222c3c!important;}
+.media-section .smooth-media-combined .media-team-photo--placeholder span {color:#e9c77f!important;}
+@media(max-width:900px){.media-section .smooth-media-combined .smooth-media-representatives {grid-template-columns:1fr!important;}}
+@media(max-width:600px){
+ .media-section .smooth-media-combined{padding:20px!important;}
+ .media-section .smooth-media-combined .smooth-media-heading{flex-direction:column!important;text-align:center!important;}
+ .media-section .smooth-media-combined .smooth-representative{flex-direction:column!important;text-align:center!important;}
+ .media-section .smooth-media-combined .smooth-representative-details{align-items:center!important;}
+ .media-section .media-logo-panel{width:190px!important;min-width:190px!important;}
+}
+
+/* TV logo above the portrait, without changing the other media cards */
+.media-section .media-tv-card {display:flex!important;align-items:center!important;gap:28px!important;}
+.media-section .media-tv-card .media-tv-visual {display:flex!important;flex:0 0 210px!important;flex-direction:column!important;align-items:center!important;gap:18px!important;min-width:0!important;}
+.media-section .media-tv-card .media-tv-visual .media-logo-panel {width:210px!important;min-width:0!important;}
+.media-section .media-tv-card .media-tv-visual .media-team-photo {flex:none!important;margin:0!important;}
+.media-section .media-tv-card .media-team-info {min-width:0!important;flex:1!important;}
+@media(max-width:600px){
+.media-section .media-tv-card {flex-direction:column!important;align-items:center!important;text-align:center!important;}
+.media-section .media-tv-card .media-tv-visual {flex:0 0 auto!important;width:100%!important;}
+.media-section .media-tv-card .media-team-info {width:100%!important;}
+}
+</style>
+<style id="team-profile-style">
+#team .team-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;gap:16px;width:100%;max-width:820px;min-width:0;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:#b78a45 transparent;padding:4px 0 16px;box-sizing:border-box;}
+#team .team-track .team-profile{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;align-content:start;gap:32px;width:100%;min-width:0;max-width:none;margin:0;padding:24px;box-sizing:border-box;border:1px solid rgba(183,138,69,.28);border-radius:20px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.06);scroll-snap-align:start;}
+#team .team-track .team-portrait{display:block;width:240px;max-width:100%;height:auto;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:14px;margin:0;align-self:start;}
+#team .team-track .team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+#team .team-details{display:grid;grid-template-rows:auto auto auto auto;align-content:start;align-items:start;min-width:0;text-align:left;overflow-wrap:break-word;}
+#team .team-details h3{font-family:var(--font-heading);font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 0 10px;color:var(--text);}
+#team .team-details .team-roles{font-size:15px;font-weight:700;color:#a47731;line-height:1.5;margin:0 0 18px;}
+#team .team-details .team-event{font-size:16px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 10px;}
+#team .team-details .team-bio{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+#team .team-controls{display:flex;justify-content:flex-end;gap:10px;max-width:820px;margin:0 auto 12px;}
+#team .team-controls button{width:44px;height:44px;border:1px solid rgba(183,138,69,.55);border-radius:50%;background:var(--surface);color:var(--text);font-size:22px;cursor:pointer;}
+#team .team-controls button:disabled{opacity:.35;cursor:default;}
+#team .team-controls button:focus-visible,#team .team-track:focus-visible{outline:2px solid #b78a45;outline-offset:2px;}
+@media(max-width:600px){
+#team .team-track,#team .team-controls{max-width:400px;}
+#team .team-track .team-profile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:20px;padding:18px;}
+#team .team-track .team-portrait{width:min(100%,240px);margin:0 auto;}
+#team .team-details{text-align:center;width:100%;}
+#team .team-details .team-roles{font-size:13px;}
+#team .team-details .team-bio{font-size:14px;}
+}
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html">ДаБро</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#artists">Музыкальная программа</a></li>
+        <li><a href="index.html">На главную</a></li>
+        
+        <li><a class="nav-telegram-link" href="https://t.me/dabrovmeste" target="_blank" rel="noopener noreferrer"><svg class="telegram-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.5 6c.4-.4-.1-.6-.6-.3L6 13.2l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.3 2.7c1.2-.5 2.1.3 1.6 1.9Z"/></svg><span>Мы в Telegram</span></a></li>
+        <li><button class="nav-contact-link" id="openContact" type="button">Связь с организаторами</button></li>
+        <li><a href="admin.html">Организаторам</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true"><img id="heroImage" src="images/hero.jpg?v=16" alt=""></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-subtitle">Архив проектов · Завершён</p>
+          <h1 class="hero-title">Благотворительный<br>музыкальный вечер</h1>
+          <p class="hero-desc">К Международному дню волонтёра — в поддержку действующих подразделений. В программе: концерт и церемония награждения.</p>
+          <div class="hero-actions"><a class="btn-primary" href="index.html">На главную</a></div>
+          
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="intro-section">
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">3 декабря · сбор гостей в 18:00</p>
+          <h2>«Золотое кольцо»</h2>
+          <p class="address">Москва, Тимирязевская, 17</p>
+          <p class="address">Начало в 19:00 · окончание в 20:30</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="artists-section" id="artists">
+      <div class="section-head left-head">
+        
+        <h2 class="section-title">Музыкальная программа</h2>
+        <p class="section-subtitle">На сцене — музыкальные исполнители благотворительного вечера.</p>
+      </div>
+      <div class="artists-grid">
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/sasha-potapova.jpg" alt="Саша Потапова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СП</span></div>
+          <h3>Саша Потапова</h3><p>Рок-группа</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/svetlana-larionova.jpg" alt="Светлана Ларионова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СЛ</span></div>
+          <h3>Светлана Ларионова</h3><p>Певица, композитор, автор песен, победительница вокального шоу «Царица»</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/artem-levashov.jpg" alt="Артём Левашов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АЛ</span></div>
+          <h3>Артём Левашов</h3><p>LEVART · певец, солист группы «Мишель»</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/ulyana-karakoz.jpg" alt="Ульяна Каракоз" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">УК</span></div>
+          <h3>Ульяна Каракоз</h3><p>Певица, композитор, вокальный продюсер</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/gruppa-zharikov.jpg" alt="Жариков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">Ж</span></div>
+          <h3>Жариков</h3><p><span class="artist-genre">Поп/рок группа</span><span class="artist-description">Живое звучание и энергия музыки, объединяющая людей.</span></p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/stas-kondakov-new.jpg" alt="Стас Кондаков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">СК</span></div>
+          <h3>Стас Кондаков</h3><p>Российский музыкант, автор песен, лидер рок-группы «Акустический лес».</p>
+        </article>
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/dmitry-klychkov.jpg" alt="Дмитрий Клычков" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ДК</span></div>
+          <h3>Дмитрий Клычков и группа «АртиШок»</h3><p>Заслуженный артист Республики Абхазия<br>Участник шоу «Голос»<br>Автор-исполнитель<br>Жанр: рок / поп-рок</p>
+        </article>
+        
+        <article class="artist-card">
+          <div class="artist-photo"><img src="images/artists/ayya-shilova.jpg" alt="Айя Шилова" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АШ</span></div>
+          <h3>Айя Шилова</h3><p>Певица, актриса, автор песен, пресс-секретарь «Национальной студии патриотического кино».</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="guests-section" id="guests">
+      <div class="section-head left-head">
+        <h2 class="section-title">Гости вечера</h2>
+      </div>
+      <p class="guests-scroll-hint">Прокрутите вниз внутри списка, чтобы увидеть всех гостей ↓</p>
+      <div class="guests-grid" tabindex="0" aria-label="Гости вечера, вертикальная прокрутка">
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/yana-poplavskaya.jpg" alt="Яна Поплавская" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ЯП</span></div>
+          <h3>Яна Поплавская</h3>
+          <p class="guest-description">Актриса<br>Теле- и радиоведущая<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/roman-sorokin.jpg" alt="Роман Сорокин" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">РС</span></div>
+          <h3>Роман Сорокин</h3>
+          <p class="guest-description">Поэт<br>Артист<br>Режиссёр Московского театра поэтов Влада Маленко</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/roman-mekh.jpg" alt="Роман Мех" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">РМ</span></div>
+          <h3>Роман Мех</h3>
+          <p class="guest-description">Военный корреспондент<br>Фотограф<br>Публицист</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/andrey-filimonov-papirus.jpg" alt="Андрей Филимонов — Папирус" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АФ</span></div>
+          <h3>Андрей Филимонов «Папирус»</h3>
+          <p class="guest-description">Блогер<br>Писатель, автор книг<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/olga-lebedeva.jpg" alt="Ольга Лебедева" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ОЛ</span></div>
+          <h3>Ольга Лебедева</h3>
+          <p class="guest-description">Заслуженная артистка России<br>Актриса театра и кино<br>Общественный деятель</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/boris-legenda.jpg" alt="Борис Легенда" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">БЛ</span></div>
+          <h3>Борис Легенда</h3>
+          <p class="guest-description">Видеопродюсер<br>Блогер<br>Автор медиапроектов</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/grigory-kubatyan.png" alt="Григорий Кубатьян" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ГК</span></div>
+          <h3>Григорий Кубатьян</h3>
+          <p class="guest-description">Журналист, писатель<br>Военкор «Комсомольской правды»</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/anton-karpov.jpg" alt="Антон Карпов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АК</span></div>
+          <h3>Антон Карпов</h3>
+          <p class="guest-description">Военный корреспондент<br>Писатель<br>Член Союза писателей России</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/anna-dolgareva.jpg" alt="Анна Долгарева" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АД</span></div>
+          <h3>Анна Долгарева</h3>
+          <p class="guest-description">Поэтесса<br>Журналистка, военный корреспондент<br>Член Союза писателей России</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/igor-tarasov.png" alt="Игорь Тарасов" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">ИТ</span></div>
+          <h3>Игорь Тарасов</h3>
+          <p class="guest-description">Вокалист группы «Лампасы»</p>
+        </article>
+        <article class="guest-card">
+          <div class="guest-photo"><img src="images/guests/artur-nazarov.png" alt="Назаров Артур Юрьевич" loading="lazy" onerror="this.style.display='none'"><span class="photo-fallback">АН</span></div>
+          <h3>Назаров Артур Юрьевич</h3>
+          <p class="guest-description">Певец, автор патриотических песен<br>Руководитель ЦТИ «Голоса Победы»<br>Член Союза соратников Президента</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="media-section" id="media">
+      <div class="section-head left-head">
+        <h2 class="section-title">Медиа</h2>
+      </div>
+      <div class="media-team-card media-tv-card">
+        <div class="media-tv-visual">
+          <div class="media-logo-panel"><img src="images/partners/dolgoprudny-tv.png" alt="Логотип телеканала «Долгопрудный»" loading="lazy"></div>
+          <div class="media-team-photo"><img src="images/guests/inga-pankratova.png" alt="Инга Панкратова — шеф-редактор телеканала «Долгопрудный»" loading="lazy"></div>
+        </div>
+        <div class="media-team-info">
+          <p class="media-team-kicker">Телеканал «Долгопрудный»</p>
+          <h3>Съёмочная группа</h3>
+          <div class="media-team-person"><strong>Инга Панкратова</strong><span>Шеф-редактор телеканала «Долгопрудный»</span></div>
+          <div class="media-team-person"><strong>Сергей Валюков</strong><span>Оператор телеканала «Долгопрудный»</span></div>
+        </div>
+      </div>
+      <div class="media-team-card smooth-media-card smooth-media-combined">
+        <div class="smooth-media-inner">
+          <div class="smooth-media-heading">
+            <div class="media-logo-panel smooth-logo-panel"><img src="images/partners/smooth-lifestyle-media.svg" alt="Логотип Smooth Lifestyle Media" loading="lazy"></div>
+            <div><p class="media-team-kicker">Медиапартнёр</p><h3>Smooth Lifestyle Media</h3></div>
+          </div>
+          <p class="smooth-media-description">Международный медиапроект с музыкой от оперы до рока, интервью, новостями, прямыми эфирами и передачами о семье, психологии, отношениях и успехе. Корреспонденты проекта освещают события в разных городах и странах.</p>
+          <div class="smooth-media-representatives">
+            <div class="smooth-representative">
+              <div class="media-team-photo"><img src="images/guests/pavel-sukhorukov.png" alt="Павел Сухоруков" loading="lazy"></div>
+              <div class="smooth-representative-details"><strong>Павел Сухоруков</strong><span>Телерадиоведущий, корреспондент</span></div>
+            </div>
+            <div class="smooth-representative">
+              <div class="media-team-photo"><img src="images/guests/svyatoslav-dementyev.png" alt="Святослав Дементьев" loading="lazy"></div>
+              <div class="smooth-representative-details"><strong>Святослав Дементьев</strong><span>Программный директор медиа</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="media-team-card media-photographer-card">
+        <div class="media-team-photo"><img src="images/media/mikhail-terekhin.png" alt="Михаил Терёхин — фотограф" loading="lazy"></div>
+        <div class="media-team-info">
+          <h3>Михаил Терёхин</h3>
+          <div class="media-team-person"><span>Фотограф мероприятия</span></div>
+        </div>
+      </div>
+</section>
+
+    <section class="support-section support-section--premium" id="support">
+      <div class="support-message support-message--premium">
+        <div class="goal-content">
+          <div class="goal-kicker"><span class="goal-kicker-line"></span> ЦЕЛЬ ВЕЧЕРА <span class="goal-kicker-line"></span></div>
+          <div class="goal-layout">
+            <div class="goal-primary">
+              <p class="goal-intro">Вместе мы можем больше</p>
+              <h2 class="goal-heading"><span class="goal-verb">Наша цель —</span><span class="goal-statement">поддержать наших храбрых бойцов, находящихся в зоне проведения СВО</span></h2>
+              <div class="goal-divider"></div>
+              <p class="goal-description goal-description--gold" style="color:#edca79!important">Заявленная цель благотворительного вечера — поддержка действующих подразделений —<span class="goal-unit-line" style="color:#edca79!important">204 полка СпН «АХМАТ»</span><span class="goal-unit-line" style="color:#edca79!important">2 МСБ 27 ОМСБр «МАНГУСТЫ»</span></p>
+            </div>
+            <div class="award-places" aria-label="Подразделения, которым посвящена поддержка">
+              <figure class="award-unit"><div class="goal-unit-image"><img src="images/units/akhmat-204.png" alt="Знак отличия 204 полка СпН АХМАТ" loading="lazy"></div><figcaption>204 полк СпН<br>«АХМАТ»</figcaption></figure>
+              <figure class="award-unit"><div class="goal-unit-image"><img src="images/units/mangusty-27.png" alt="Знак отличия 2 МСБ 27 ОМСБр МАНГУСТЫ" loading="lazy"></div><figcaption>2 МСБ 27 ОМСБр<br>«МАНГУСТЫ»</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hall-section" id="hall">
+      <div class="section-head">
+        <p class="eyebrow">План рассадки</p>
+        <h2 class="section-title">Схема зала</h2>
+        <p class="section-subtitle">Архивная схема рассадки. Регистрация завершена.</p>
+      </div>
+      
+      <div class="hall-wrapper"><div class="hall-container" id="hallContainer">
+        <div class="stage-label">СЦЕНА</div><div class="stage-bar"></div>
+        <div class="hall-floor" id="hallFloor"></div>
+        
+        
+      </div></div>
+      <button class="btn-zoom" id="btnZoom" type="button">Увеличить схему</button>
+    </section>
+
+    
+
+    
+
+    <section class="organizers-section" id="organizers">
+      <div class="organizers-card">
+        <div>
+          <h2>Организаторы и партнёры</h2>
+        </div>
+        <div class="partner-placeholders" aria-label="Место для логотипов партнёров">
+          <div class="partner-logo"><img src="images/partners/organizer-1.png" alt="Логотип первого организатора" loading="lazy"></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/organizer-2.png" alt="Логотип Передовицы Доцента" loading="lazy"><div class="partner-caption"><strong>Передовица Доцента</strong><span>Военкоры</span></div></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/optomaksus.png" alt="Логотип OPTOMAKSUS" loading="lazy"><div class="partner-caption"><strong>OPTOMAKSUS</strong><span>Торговая компания электроники</span></div></div>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/dolgoprudny-tv.png" alt="Логотип телеканала Долгопрудный" loading="lazy"><div class="partner-caption"><strong>Телеканал «Долгопрудный»</strong></div></div>
+          <a class="partner-logo partner-logo--zavod" href="https://medalgigant.ru/" target="_blank" rel="noopener noreferrer" aria-label="Завод Наград — сайт партнёра"><img src="images/partners/zavod-nagrad.png" alt="Логотип Завода Наград" loading="lazy"><div class="partner-caption"><strong>Завод Наград</strong></div></a>
+          <a class="partner-logo partner-logo--zavod" href="https://psp.ru/" target="_blank" rel="noopener noreferrer" aria-label="Производственное предприятие ПСП — сайт партнёра"><img src="images/partners/psp.png" alt="Логотип производственного предприятия ПСП" loading="lazy"><div class="partner-caption"><strong>Производственное предприятие «ПСП»</strong></div></a>
+          <div class="partner-logo partner-logo--pd"><img src="images/partners/yuma.svg" alt="Логотип ЮМА" loading="lazy"><div class="partner-caption"><strong>Светотехника</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <div class="modal-overlay" id="modalContact" aria-hidden="true"><div class="modal modal-register" role="dialog" aria-modal="true" aria-labelledby="contactTitle"><button class="modal-close" id="closeContact" type="button" aria-label="Закрыть">&times;</button><div class="modal-header"><h2 id="contactTitle">Связь с организаторами</h2><p>Оставьте сообщение, и организаторы увидят его в админ-панели.</p></div><form id="contactForm"><div class="form-group"><label for="contactName">ФИО *</label><input id="contactName" required maxlength="150" autocomplete="name"></div><div class="form-group"><label for="contactPhone">Номер телефона *</label><input id="contactPhone" required maxlength="30" type="tel" autocomplete="tel"></div><div class="form-group"><label for="contactMessage">Сообщение *</label><textarea id="contactMessage" required maxlength="2000" rows="4"></textarea></div><button class="btn-submit" type="submit">Отправить</button><p id="contactStatus" role="status"></p></form></div></div>
+    <footer class="footer"><div class="footer-minimal"><div><strong>ДаБро</strong><span>«Золотое кольцо» · Москва, Тимирязевская, 17</span></div><span class="footer-links"><button type="button" id="footerPartnerContact" class="footer-partner-link">Хотите стать партнёром? Свяжитесь с организаторами</button><a class="footer-telegram-link" href="https://t.me/dabrovmeste" target="_blank" rel="noopener noreferrer"><svg class="telegram-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2L18.5 6c.4-.4-.1-.6-.6-.3L6 13.2l-5-1.6c-1.1-.3-1.1-1 .2-1.5L20.3 2.7c1.2-.5 2.1.3 1.6 1.9Z"/></svg><span>Мы в Telegram · @dabrovmeste</span></a><a class="footer-admin-login" href="admin.html">Вход</a></span></div></footer>
+  <script>
+    (function () {
+      const track = document.getElementById('guestsCarousel');
+      const prev = document.getElementById('guestsPrev');
+      const next = document.getElementById('guestsNext');
+      if (!track || !prev || !next) return;
+      const step = () => {
+        const card = track.querySelector('.guest-card');
+        return card ? card.getBoundingClientRect().width + 16 : 260;
+      };
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      prev.addEventListener('click', () => track.scrollBy({left: -step(), behavior: 'smooth'}));
+      next.addEventListener('click', () => track.scrollBy({left: step(), behavior: 'smooth'}));
+      track.addEventListener('scroll', update, {passive:true});
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+  <script src="js/config.js?v=17"></script><script src="js/archive-app.js?v=1"></script>
+<script>
+(function(){
+const track=document.getElementById('teamTrack'),prev=document.getElementById('teamPrev'),next=document.getElementById('teamNext');
+if(!track||!prev||!next)return;
+const step=()=>track.querySelector('.team-profile').getBoundingClientRect().width+16;
+const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;};
+const move=dir=>track.scrollBy({left:dir*step(),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+})();
+</script>
+<script id="team-align-rows">
+(function(){
+ const track=document.getElementById('teamTrack');if(!track)return;
+ const cards=[...track.querySelectorAll('.team-profile')];
+ const selectors=['h3','.team-roles','.team-event','.team-bio'];
+ let lastWidth=0;
+ function align(){
+  const groups=selectors.map(sel=>cards.map(c=>c.querySelector('.team-details '+sel)).filter(Boolean));
+  groups.flat().forEach(el=>el.style.minHeight='0px');
+  groups.forEach(group=>{const height=Math.max(...group.map(el=>el.getBoundingClientRect().height));group.forEach(el=>el.style.minHeight=Math.ceil(height)+'px');});
+ }
+ function resize(){if(track.clientWidth!==lastWidth){lastWidth=track.clientWidth;align();}}
+ window.addEventListener('resize',resize);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(track);
+ if(document.fonts)document.fonts.ready.then(align);
+ align();
+})();
+</script>
+</body>
+</html>
